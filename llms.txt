@@ -1,0 +1,27 @@
+# LavaGestão
+
+> Sistema completo de gestão para lava-jato, desenvolvido por Allan de Melo Correa (CNPJ 64.255.574/0001-93, Itaguaí/RJ) sob a marca CTRL+3. Sistema em Python (Django), atualmente em desenvolvimento / homologação: nesta versão os dados ficam salvos localmente no navegador do usuário, sem backend multiusuário em produção e sem emissão de nota fiscal.
+
+## O que faz
+- 15 módulos: Dashboard, Agenda/Fila, Ordens de serviço, Clientes, Veículos, Serviços e pacotes, Estoque de produtos (baixa automática pela ficha técnica do serviço), Fornecedores e compras (entrada no estoque + conta a pagar), Contas a receber (venda a prazo/fiado gera conta automaticamente), Contas a pagar, Caixa, Funcionários e comissões, Relatórios, Configurações e backup, Ajuda/FAQ.
+- Importação CSV em todos os módulos, com modelo baixável e validação linha a linha.
+- Funciona no navegador do celular, tablet e computador, sem instalação.
+
+## Planos
+- Essencial, Profissional e Empresarial — estrutura prevista em homologação, preço sob consulta (valor total informado antes de qualquer contratação; desistência em 7 dias em contratação paga futura, conforme os termos de uso).
+
+## Limites honestos desta versão
+- Não emite nota fiscal (NF-e/NFS-e) em nenhum plano.
+- Sem login/multiusuário ainda; dados locais no navegador, com exportação de backup.
+- Sem analytics, sem cookies de publicidade ou rastreamento neste site.
+
+## Contato
+- E-mail comercial: contato@ctrl3.com.br
+- WhatsApp: (21) 2941-0844 (https://wa.me/552129410844)
+- Portfólio: https://contatoallancorrea.com.br
+
+## Páginas
+- [Página inicial](https://allancorreaz.github.io/lavagestao-public/)
+- [Privacidade](https://allancorreaz.github.io/lavagestao-public/privacidade.html)
+- [Termos de uso](https://allancorreaz.github.io/lavagestao-public/termos.html)
+- [Cookies](https://allancorreaz.github.io/lavagestao-public/cookies.html)

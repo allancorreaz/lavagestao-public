@@ -1,0 +1,17 @@
+# LavaGestão — CTRL+3
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://allancorreaz.github.io/lavagestao-public/sitemap.xml
