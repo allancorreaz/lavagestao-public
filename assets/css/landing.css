@@ -22,6 +22,9 @@ body{
   font-size:16px;line-height:1.6;
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
+  /* Coluna flexível: rodapé colado no fim em página curta
+     (obrigado/404/legal) e depois do conteúdo em página longa. */
+  display:flex;flex-direction:column;min-height:100dvh;
 }
 img{max-width:100%;height:auto;display:block}
 a{color:var(--verde);text-decoration:none}
@@ -80,7 +83,7 @@ h1,h2,h3{font-family:"Space Grotesk","DM Sans",system-ui,sans-serif;line-height:
 .nav-mobile a.btn-primario{color:var(--paper)}
 .nav-mobile a.btn-primario:hover{background:var(--accent);color:var(--paper)}
 
-main{padding-top:var(--header-h)}
+main{flex:1;width:100%;padding-top:var(--header-h)}
 
 /* ---------- Hero ---------- */
 .hero{padding:64px 0 48px;text-align:center}
@@ -224,11 +227,11 @@ main{padding-top:var(--header-h)}
 
 /* ---------- Rodapé ----------
    Compacto e com hierarquia: marca/assinatura | contato | legal.
-   O respiro inferior (104px + safe-area) garante que os botões flutuantes
+   Respiro inferior enxuto: a base desvia dos botões flutuantes
    (assistente acima do WhatsApp, os dois circulares na direita)
-   nunca cubram a base do rodapé ao rolar até o fim da página. */
+   pelo padding-right, sem buraco vazio embaixo do rodapé. */
 .rodape{border-top:1px solid var(--borda);background:#141414;
-  padding:36px 0 calc(164px + env(safe-area-inset-bottom,0px))}
+  padding:36px 0 calc(28px + env(safe-area-inset-bottom,0px))}
 .rodape-grade{display:grid;gap:24px 48px;margin-bottom:22px;
   grid-template-columns:1.6fr .9fr 1.1fr;
   grid-template-areas:"marca contato legal"}
@@ -245,7 +248,7 @@ main{padding-top:var(--header-h)}
   font:inherit;font-size:.95rem;line-height:1.35;text-align:left;overflow-wrap:anywhere}
 .rodape ul a:hover,.rodape ul button:hover{color:var(--verde);text-decoration:underline}
 .rodape-marca p{margin-top:10px;max-width:400px;line-height:1.55}
-.rodape-base{border-top:1px solid var(--borda);padding-top:18px;display:flex;flex-wrap:wrap;
+.rodape-base{border-top:1px solid var(--borda);padding:18px 64px 0 0;display:flex;flex-wrap:wrap;
   align-items:center;gap:10px 24px;justify-content:space-between;
   color:var(--secundario);font-size:.88rem}
 .rodape-assinatura{overflow-wrap:anywhere;line-height:1.55;min-width:0;max-width:100%}
