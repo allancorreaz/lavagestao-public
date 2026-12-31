@@ -1,0 +1,93 @@
+# LavaGestão — .gitignore forte
+# Regra: nenhum segredo, banco local, backup ou dado de cliente no Git.
+
+# --- Segredos e credenciais (nunca versionar) ---
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.cer
+credentials*
+*secret*
+*secrets*
+*token*
+*password*
+*.keystore
+id_rsa*
+id_ed25519*
+.aws/
+.gnupg/
+.ssh/
+
+# --- Python / Django ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+.python-version
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Banco local e dados (SQLite, dumps, backups, exportações)
+db.sqlite3
+db.sqlite3-journal
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+backups/
+backup/
+*.bak
+*.backup
+exports/
+exportacoes/
+media/
+staticfiles/
+
+# --- Node (se alguma ferramenta auxiliar for usada) ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.yarn/
+
+# --- Logs e temporários ---
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.swp
+*.swo
+*~
+
+# --- Sistema operacional e editores ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# --- Arquivos locais do projeto ---
+*.local
+local_settings.py
+settings_local.py

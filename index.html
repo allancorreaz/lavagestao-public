@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LavaGestão — Sistema de gestão para lava-jato | CTRL+3</title>
+<meta name="description" content="LavaGestão: agenda e fila, ordens de serviço, clientes, veículos, estoque com baixa automática, contas a receber e a pagar, caixa, comissões e relatórios para o seu lava-jato. Em homologação, desenvolvido pela CTRL+3.">
+<link rel="canonical" href="https://allancorreaz.github.io/lavagestao-public/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="LavaGestão">
+<meta property="og:title" content="LavaGestão — Sistema de gestão para lava-jato">
+<meta property="og:description" content="Agenda, ordens de serviço, estoque, financeiro e relatórios em um só sistema para lava-jato. Em homologação pela CTRL+3.">
+<meta property="og:url" content="https://allancorreaz.github.io/lavagestao-public/">
+<meta property="og:image" content="https://allancorreaz.github.io/lavagestao-public/docs/imagens/dashboard-desktop.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10161a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/landing.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "LavaGestão",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web (navegador)",
+      "description": "Sistema de gestão para lava-jato: agenda/fila, ordens de serviço, clientes, veículos, estoque com baixa automática, contas a receber e a pagar, caixa, comissões e relatórios. Em homologação.",
+      "url": "https://allancorreaz.github.io/lavagestao-public/",
+      "image": "https://allancorreaz.github.io/lavagestao-public/docs/imagens/dashboard-desktop.png",
+      "author": { "@id": "#ctrl3" },
+      "publisher": { "@id": "#ctrl3" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "#ctrl3",
+      "name": "CTRL+3",
+      "legalName": "Allan de Melo Correa",
+      "taxID": "64.255.574/0001-93",
+      "email": "contato@ctrl3.com.br",
+      "telephone": "+55-21-2941-0844",
+      "url": "https://contatoallancorrea.com.br",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Itaguaí",
+        "addressRegion": "RJ",
+        "addressCountry": "BR"
+      },
+      "founder": { "@type": "Person", "name": "Allan de Melo Correa" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="cabecalho">
+  <div class="cabecalho-inner">
+    <a class="logo" href="index.html" aria-label="LavaGestão — página inicial">
+      <span class="logo-marca" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M32 8c7 10 13 17.8 13 26a13 13 0 1 1-26 0c0-8.2 6-16 13-26z" fill="#2ee06f"/><path d="M28.5 29v14h10v5H23.5V29h5z" fill="#10161a"/></svg>
+      </span>
+      <span>Lava<em>Gestão</em></span>
+    </a>
+    <nav class="nav-principal" aria-label="Navegação principal">
+      <ul>
+        <li><a href="#modulos">Módulos</a></li>
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#planos">Planos</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primario btn-cabecalho" href="https://lavagestao.vercel.app/">Abrir o sistema</a>
+    <details class="menu-mobile-caixa">
+      <summary class="menu-botao" aria-label="Abrir ou fechar o menu de navegação">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </summary>
+      <nav class="nav-mobile aberto" aria-label="Navegação no celular">
+        <ul>
+          <li><a href="#modulos">Módulos</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#planos">Planos</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <a class="btn btn-primario" href="https://lavagestao.vercel.app/">Abrir o sistema</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="conteudo">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <p class="selo">Em homologação — dados de demonstração locais</p>
+      <h1>Gestão completa do seu <span class="destaque">lava-jato</span>, da agenda ao caixa</h1>
+      <p class="hero-sub">O LavaGestão organiza a fila de lavagens, as ordens de serviço, os clientes e veículos, o estoque de produtos e todo o financeiro — contas a receber, contas a pagar, caixa e comissões — em um sistema só, feito para a rotina real de um lava-jato.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primario" href="https://lavagestao.vercel.app/">Testar o sistema</a>
+        <a class="btn btn-secundario" href="https://wa.me/552129410844?text=Ol%C3%A1!%20Quero%20conhecer%20o%20LavaGest%C3%A3o%2C%20o%20sistema%20de%20gest%C3%A3o%20para%20lava-jato." target="_blank" rel="noopener">Falar com a CTRL+3 no WhatsApp</a>
+      </div>
+      <p class="hero-nota">Sem instalar nada: abre no navegador, no computador ou no celular. Nesta versão em homologação, os dados ficam salvos no seu próprio navegador.</p>
+    </div>
+  </section>
+
+  <!-- Telas do sistema -->
+  <section class="telas" aria-label="Telas do sistema">
+    <div class="container">
+      <figure class="telas-figura">
+        <div class="tela">
+          <div class="tela-barra" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="docs/imagens/dashboard-desktop.png" alt="Painel principal (dashboard) do LavaGestão em tela de computador, com os indicadores do dia, a fila de lavagens e atalhos para os módulos do sistema" width="1280" height="800" loading="lazy">
+        </div>
+        <div class="tela tela-celular">
+          <img src="docs/imagens/dashboard-celular.png" alt="Painel principal do LavaGestão em tela de celular, com os indicadores do dia e a fila de lavagens adaptados para a tela pequena" width="390" height="844" loading="lazy">
+        </div>
+        <figcaption>Telas reais do sistema em homologação — painel no computador e no celular.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Módulos -->
+  <section class="secao secao-alternada" id="modulos">
+    <div class="container">
+      <div class="secao-cabecalho">
+        <p class="secao-rotulo">Módulos</p>
+        <h2>Tudo o que o lava-jato precisa, em 15 módulos</h2>
+        <p>Da chegada do carro ao fechamento do caixa, cada parte da operação tem seu lugar — e os módulos conversam entre si: a ordem baixa o estoque, o fiado vira conta a receber, a compra entra no estoque e gera a conta a pagar.</p>
+      </div>
+      <div class="grade-modulos">
+        <article class="cartao-modulo">
+          <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg></div>
+          <h3>Dashboard</h3>
+          <p>O resumo do dia em uma tela: lavagens na fila, faturamento, contas vencendo e alertas de estoque baixo.</p>
+        </article>
+        <article class="cartao-modulo">
+          <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+          <h3>Agenda / Fila</h3>
+          <p>Agende horários e organize a fila de chegada por box, sem depender de caderno ou grupo de mensagens.</p>
+        </article>
+        <article class="cartao-modulo">
+          <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg></div>
+          <h3>Ordens de serviço</h3>
+          <p>Abra a ordem do veículo com serviços, produtos e responsável, acompanhe o status e finalize com o pagamento.</p>
+        </article>
+        <article class="cartao-modulo">
+          <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
+          <h3>Clientes</h3>
+          <p>Cadastro com contato, histórico de lavagens e saldo em aberto de cada cliente, incluindo quem paga a prazo.</p>
+        </article>
+        <article class="cartao-modulo">
+          <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16l1.5-6A2 2 0 0 1 7.4 8.5h9.2a2 2 0 0 1 1.9 1.5L20 16"/><path d="M3 16h18v4h-2.5M3 20h2.5"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/></svg></div>
+          <h3>Veículos</h3>
+          <p>Placa, modelo e tipo de cada veículo ligado ao dono, para precificar a lavagem certa sem retrabalho.</p>
+        </article>
+        <article class="cartao-modulo">
+          <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c3 4.2 5.5 7.3 5.5 10.5a5.5 5.5 0 1 1-11 0C6.5 10.3 9 7.2 12 3z"/></svg></div>
+          <h3>Serviços e pacotes</h3>
+          <p>Lavagens, enceramento, higienização e pacotes mensais com preço por tipo de veículo e ficha técnica de produtos.</p>
+        </article>
+        <article class="cartao-modulo">
+          <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></div>
+          <h3>Estoque de produtos</h3>
+          <p>Shampoo, cera, pretinho e demais insumos com saldo e alerta de mínimo. A baixa é automática, pela ficha técnica de cada serviço executado.</p>
+        </article>
+        <article class="cartao-modulo">
+          <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8h11v9H3zM14 11h4l3 3v3h-7"/><circle cx="7" cy="19" r="1.8"/><circle cx="17" cy="19" r="1.8"/></svg></div>
+          <h3>Fornecedores e compras</h3>
+          <p>Registre a compra e o sistema dá entrada no estoque e gera a conta a pagar correspondente, sem lançamento duplicado.</p>
+        </article>
+        <article class="cartao-modulo">
+          <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 7.5c0-1.7 2.2-2.5 5-2.5s5 .8 5 2.5-2 2.3-5 3-5 1.3-5 3 2.2 2.5 5 2.5 5-.8 5-2.5"/></svg></div>
+          <h3>Contas a receber</h3>
+          <p>Fiado e pagamento a prazo viram conta a receber automaticamente ao finalizar a ordem, com vencimento e baixa.</p>
+        </article>
+        <article class="cartao-modulo">
+          <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
+          <h3>Contas a pagar</h3>
+          <p>Aluguel, água, energia, produtos e demais despesas com vencimento, recorrência mensal e controle de atrasos.</p>
+        </article>
+        <article class="cartao-modulo">
+          <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M3 11h18M16 15h2"/></svg></div>
+          <h3>Caixa</h3>
+          <p>Abertura, sangrias, reforços e fechamento do dia conferindo dinheiro, Pix e cartão com o que foi vendido.</p>
+        </article>
+        <article class="cartao-modulo">
+          <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.4 2.9-5 6.5-5s6.5 1.6 6.5 5"/><circle cx="17" cy="9" r="2.8"/><path d="M17.5 15c2.4.3 4 1.8 4 5"/></svg></div>
+          <h3>Funcionários e comissões</h3>
+          <p>Equipe cadastrada com percentual de comissão por serviço, calculado a partir das ordens que cada um executou.</p>
+        </article>
+        <article class="cartao-modulo">
+          <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg></div>
+          <h3>Relatórios</h3>
+          <p>Faturamento por período, serviços mais vendidos, clientes que mais voltam e resultado do caixa, prontos para conferir.</p>
+        </article>
+        <article class="cartao-modulo">
+          <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></div>
+          <h3>Configurações e backup</h3>
+          <p>Dados do lava-jato, boxes e preferências do sistema, com exportação de backup para guardar fora do navegador.</p>
+        </article>
+        <article class="cartao-modulo">
+          <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.6 2.6 0 1 1 12 12.4V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></div>
+          <h3>Ajuda / FAQ</h3>
+          <p>Guia rápido dentro do próprio sistema, explicando cada módulo e as tarefas mais comuns do dia a dia.</p>
+        </article>
+      </div>
+      <p class="planos-nota">Em todos os módulos você pode importar dados por planilha CSV, com modelo baixável e validação linha a linha — veja a seção de importação abaixo.</p>
+    </div>
+  </section>
+
+  <!-- Como funciona -->
+  <section class="secao" id="como-funciona">
+    <div class="container">
+      <div class="secao-cabecalho">
+        <p class="secao-rotulo">Como funciona</p>
+        <h2>Do cadastro ao fechamento do dia</h2>
+        <p>Um fluxo pensado para a correria do lava-jato: poucos cliques por carro e o financeiro se organizando sozinho a partir da operação.</p>
+      </div>
+      <ol class="passos">
+        <li>
+          <span class="passo-numero" aria-hidden="true">1</span>
+          <h3>Cadastre ou importe</h3>
+          <p>Comece cadastrando clientes, veículos e serviços — ou importe tudo de uma planilha CSV usando o modelo de cada módulo.</p>
+        </li>
+        <li>
+          <span class="passo-numero" aria-hidden="true">2</span>
+          <h3>Agende ou monte a fila</h3>
+          <p>Horários marcados e carros que chegam sem agendar entram na agenda/fila, organizados por box e por ordem de chegada.</p>
+        </li>
+        <li>
+          <span class="passo-numero" aria-hidden="true">3</span>
+          <h3>Abra a ordem de serviço</h3>
+          <p>Selecione cliente, veículo e serviços. O preço sai da tabela por tipo de veículo e a ordem acompanha o carro até a entrega.</p>
+        </li>
+        <li>
+          <span class="passo-numero" aria-hidden="true">4</span>
+          <h3>Estoque baixa sozinho</h3>
+          <p>Ao executar o serviço, os produtos da ficha técnica (shampoo, cera, pretinho) são baixados do estoque automaticamente.</p>
+        </li>
+        <li>
+          <span class="passo-numero" aria-hidden="true">5</span>
+          <h3>Receba ou venda a prazo</h3>
+          <p>Dinheiro, Pix ou cartão entram no caixa. Se o cliente for pagar depois, o sistema gera a conta a receber com vencimento.</p>
+        </li>
+        <li>
+          <span class="passo-numero" aria-hidden="true">6</span>
+          <h3>Confira caixa e relatórios</h3>
+          <p>No fim do dia, feche o caixa conferindo as formas de pagamento e veja faturamento, comissões e contas nos relatórios.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Importação -->
+  <section class="secao secao-alternada" id="importacao">
+    <div class="container">
+      <div class="importacao-caixa">
+        <div>
+          <p class="secao-rotulo">Importação</p>
+          <h2>Já tem planilha? Traga seus dados por CSV</h2>
+          <p>Se hoje você controla clientes, serviços ou produtos em planilha, não precisa digitar tudo de novo. Todos os módulos do LavaGestão importam arquivos CSV — o formato que Excel, Google Planilhas e LibreOffice exportam.</p>
+          <ul class="lista-check">
+            <li>Modelo de CSV baixável dentro de cada módulo, com as colunas certas e exemplos de preenchimento.</li>
+            <li>Validação linha a linha: se uma linha tiver erro, o sistema aponta qual é e o motivo, sem importar dado quebrado.</li>
+            <li>Funciona para clientes, veículos, serviços, produtos, fornecedores, contas e os demais cadastros.</li>
+          </ul>
+        </div>
+        <div class="csv-exemplo" aria-label="Exemplo ilustrativo de arquivo CSV de clientes">
+          <p class="csv-titulo">modelo-clientes.csv (exemplo)</p>
+          <pre><span class="cab">nome;telefone;email</span>
+Maria Silva;(21) 90000-0000;maria@exemplo.com
+João Santos;(21) 91111-1111;joao@exemplo.com</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Questionário -->
+  <section class="secao" id="descubra">
+    <div class="container">
+      <div class="secao-cabecalho">
+        <p class="secao-rotulo">Descubra</p>
+        <h2>Descubra se o sistema serve para você</h2>
+        <p>Responda em menos de um minuto. No fim, indicamos o plano que combina com a sua operação — sem preço inventado: os valores são sob consulta com a CTRL+3.</p>
+      </div>
+      <form class="questionario" id="questionario" novalidate>
+        <fieldset class="pergunta">
+          <legend>1. Como é o seu lava-jato hoje?</legend>
+          <label><input type="radio" name="tipo" value="Estou começando / trabalho sozinho"> Estou começando / trabalho sozinho</label>
+          <label><input type="radio" name="tipo" value="Lava-jato com equipe em um ponto"> Lava-jato com equipe em um ponto</label>
+          <label><input type="radio" name="tipo" value="Mais de um box ou mais de uma unidade"> Mais de um box ou mais de uma unidade</label>
+        </fieldset>
+        <fieldset class="pergunta">
+          <legend>2. Quantos carros você lava por dia, em média?</legend>
+          <label><input type="radio" name="carros" value="Até 10 carros/dia"> Até 10</label>
+          <label><input type="radio" name="carros" value="De 11 a 30 carros/dia"> De 11 a 30</label>
+          <label><input type="radio" name="carros" value="Mais de 30 carros/dia"> Mais de 30</label>
+        </fieldset>
+        <fieldset class="pergunta">
+          <legend>3. O que você precisa controlar? (marque tudo o que se aplica)</legend>
+          <label><input type="checkbox" name="necessidades" value="Funcionários e comissões"> Funcionários e comissões por serviço</label>
+          <label><input type="checkbox" name="necessidades" value="Vendas a prazo / fiado"> Vendas a prazo / fiado de clientes</label>
+          <label><input type="checkbox" name="necessidades" value="Estoque de produtos"> Estoque de produtos (shampoo, cera, pretinho…)</label>
+          <label><input type="checkbox" name="necessidades" value="Contas a pagar e fornecedores"> Contas a pagar, fornecedores e compras</label>
+          <label><input type="checkbox" name="necessidades" value="Agenda de horários"> Agenda de horários além da fila de chegada</label>
+          <label><input type="checkbox" name="necessidades" value="Relatórios e resultado (DRE)"> Relatórios completos e resultado do negócio (DRE)</label>
+          <label><input type="checkbox" name="necessidades" value="Emitir nota fiscal"> Emitir nota fiscal</label>
+        </fieldset>
+        <p class="questionario-erro" id="questionario-erro" role="alert" hidden>Responda as perguntas 1 e 2 para ver a recomendação.</p>
+        <button type="submit" class="btn btn-primario questionario-botao">Ver o plano recomendado</button>
+        <div class="questionario-resultado" id="questionario-resultado" hidden aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Planos -->
+  <section class="secao secao-alternada" id="planos">
+    <div class="container">
+      <div class="secao-cabecalho">
+        <p class="secao-rotulo">Planos</p>
+        <h2>Três planos, preço sob consulta</h2>
+        <p>Esta é a estrutura de planos prevista enquanto o LavaGestão está em homologação. Os valores são informados pela CTRL+3 antes de qualquer contratação — nada é cobrado sem você saber o preço total.</p>
+      </div>
+      <div class="grade-planos">
+        <article class="cartao-plano">
+          <p class="plano-selo">Para começar</p>
+          <h3>Essencial</h3>
+          <p class="plano-desc">Para quem está saindo do caderno e quer organizar a operação do dia a dia.</p>
+          <p class="plano-preco">Sob consulta<small>valor informado antes da contratação</small></p>
+          <ul class="lista-check">
+            <li>Dashboard, agenda/fila e ordens de serviço</li>
+            <li>Clientes, veículos, serviços e pacotes</li>
+            <li>Caixa e contas a receber</li>
+            <li>Até 2 boxes e 2 usuários (estrutura prevista)</li>
+            <li>Importação CSV e backup</li>
+            <li>Ajuda/FAQ dentro do sistema</li>
+          </ul>
+          <a class="btn btn-secundario" href="https://wa.me/552129410844?text=Ol%C3%A1!%20Quero%20saber%20o%20valor%20do%20plano%20Essencial%20do%20LavaGest%C3%A3o." target="_blank" rel="noopener">Consultar no WhatsApp</a>
+        </article>
+        <article class="cartao-plano destaque">
+          <p class="plano-selo">Mais completo para a operação</p>
+          <h3>Profissional</h3>
+          <p class="plano-desc">Para lava-jato com equipe, estoque e financeiro completo sob controle.</p>
+          <p class="plano-preco">Sob consulta<small>valor informado antes da contratação</small></p>
+          <ul class="lista-check">
+            <li>Tudo do Essencial</li>
+            <li>Estoque com baixa automática pela ficha técnica</li>
+            <li>Fornecedores, compras e contas a pagar</li>
+            <li>Funcionários e comissões</li>
+            <li>Relatórios de faturamento e operação</li>
+            <li>Até 5 boxes e 6 usuários (estrutura prevista)</li>
+          </ul>
+          <a class="btn btn-primario" href="https://wa.me/552129410844?text=Ol%C3%A1!%20Quero%20saber%20o%20valor%20do%20plano%20Profissional%20do%20LavaGest%C3%A3o." target="_blank" rel="noopener">Consultar no WhatsApp</a>
+        </article>
+        <article class="cartao-plano">
+          <p class="plano-selo">Para crescer</p>
+          <h3>Empresarial</h3>
+          <p class="plano-desc">Para operação maior, com vários boxes e gestão financeira detalhada.</p>
+          <p class="plano-preco">Sob consulta<small>valor informado antes da contratação</small></p>
+          <ul class="lista-check">
+            <li>Tudo do Profissional</li>
+            <li>Boxes e usuários sob medida para a operação</li>
+            <li>Relatórios avançados e visão de resultado (DRE)</li>
+            <li>Configurações avançadas e backup assistido</li>
+            <li>Suporte prioritário da CTRL+3 (estrutura prevista)</li>
+          </ul>
+          <a class="btn btn-secundario" href="https://wa.me/552129410844?text=Ol%C3%A1!%20Quero%20saber%20o%20valor%20do%20plano%20Empresarial%20do%20LavaGest%C3%A3o." target="_blank" rel="noopener">Consultar no WhatsApp</a>
+        </article>
+      </div>
+
+      <div class="tabela-comparativa-caixa">
+        <h3 class="tabela-titulo">Comparativo honesto de módulos por plano</h3>
+        <table class="tabela-comparativa">
+          <caption class="sr-apenas">Módulos incluídos em cada plano do LavaGestão, na estrutura prevista em homologação</caption>
+          <thead>
+            <tr><th scope="col">Módulo / recurso</th><th scope="col">Essencial</th><th scope="col">Profissional</th><th scope="col">Empresarial</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Dashboard</th><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+            <tr><th scope="row">Agenda / Fila</th><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+            <tr><th scope="row">Ordens de serviço</th><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+            <tr><th scope="row">Clientes e veículos</th><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+            <tr><th scope="row">Serviços e pacotes</th><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+            <tr><th scope="row">Caixa</th><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+            <tr><th scope="row">Contas a receber (a prazo/fiado)</th><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+            <tr><th scope="row">Estoque com baixa automática</th><td>Não</td><td>Sim</td><td>Sim</td></tr>
+            <tr><th scope="row">Fornecedores e compras</th><td>Não</td><td>Sim</td><td>Sim</td></tr>
+            <tr><th scope="row">Contas a pagar</th><td>Não</td><td>Sim</td><td>Sim</td></tr>
+            <tr><th scope="row">Funcionários e comissões</th><td>Não</td><td>Sim</td><td>Sim</td></tr>
+            <tr><th scope="row">Relatórios</th><td>Básicos</td><td>Completos</td><td>Avançados + DRE</td></tr>
+            <tr><th scope="row">Importação CSV em todos os módulos do plano</th><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+            <tr><th scope="row">Configurações e backup</th><td>Sim</td><td>Sim</td><td>Sim, assistido</td></tr>
+            <tr><th scope="row">Ajuda / FAQ</th><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+            <tr><th scope="row">Boxes / usuários (previsto)</th><td>Até 2 / 2</td><td>Até 5 / 6</td><td>Sob medida</td></tr>
+            <tr><th scope="row">Emissão de nota fiscal</th><td colspan="3">Não emite nesta versão, em nenhum plano</td></tr>
+          </tbody>
+        </table>
+        <p class="planos-nota">Estrutura prevista durante a homologação; pode ser ajustada antes do lançamento comercial. Prefere e-mail? Escreva para <a href="mailto:contato@ctrl3.com.br?subject=LavaGest%C3%A3o%20%E2%80%94%20consulta%20de%20plano">contato@ctrl3.com.br</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="secao" id="faq">
+    <div class="container">
+      <div class="secao-cabecalho">
+        <p class="secao-rotulo">Perguntas frequentes</p>
+        <h2>Dúvidas comuns, respostas diretas</h2>
+        <p>Sem letra miúda: o que o LavaGestão faz hoje, em homologação, e o que ainda não faz.</p>
+      </div>
+      <div class="faq-lista">
+        <details class="faq-item">
+          <summary>Funciona no celular?</summary>
+          <div class="faq-resposta"><p>Sim. O LavaGestão abre no navegador do celular, do tablet e do computador, com telas adaptadas para cada tamanho — dá para acompanhar a fila e abrir ordem direto do pátio.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Precisa instalar algum programa?</summary>
+          <div class="faq-resposta"><p>Não. É um sistema web em Python (Django): você acessa pelo navegador, sem instalar nada e sem servidor próprio para manter.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Onde ficam os meus dados?</summary>
+          <div class="faq-resposta"><p>Nesta versão em homologação, os dados que você cadastra ficam salvos localmente no seu navegador (localStorage), no seu aparelho. Isso significa que eles não são sincronizados entre aparelhos ainda — por isso o módulo de configurações tem exportação de backup, para você guardar uma cópia fora do navegador. A versão com servidor e sincronização faz parte da evolução do produto, ainda sem data prometida.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Tem login e vários usuários?</summary>
+          <div class="faq-resposta"><p>Ainda não nesta versão: como os dados são locais no navegador, não há login nem backend multiusuário em produção. A estrutura de planos já prevê quantidades de usuários por plano para quando a versão com servidor estiver pronta, mas hoje o acesso é direto no aparelho.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Consigo importar minha planilha atual?</summary>
+          <div class="faq-resposta"><p>Sim. Todos os módulos importam CSV, com modelo baixável e validação linha a linha. Você exporta a planilha do Excel ou do Google Planilhas em CSV, ajusta as colunas pelo modelo e importa clientes, serviços, produtos e demais cadastros sem digitar um por um.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Como funciona o controle de estoque?</summary>
+          <div class="faq-resposta"><p>Cada serviço tem uma ficha técnica com os produtos que consome (por exemplo, tantos ml de shampoo por lavagem). Ao executar a ordem de serviço, o sistema baixa esses produtos do estoque automaticamente e avisa quando algum item atinge o estoque mínimo. Compras registradas dão entrada no estoque e geram a conta a pagar.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>E o fiado / pagamento a prazo?</summary>
+          <div class="faq-resposta"><p>Ao finalizar uma ordem com pagamento a prazo, o sistema gera automaticamente uma conta a receber para aquele cliente, com vencimento. Você acompanha quem deve, o que venceu e dá baixa quando o cliente paga.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Controla contas a pagar recorrentes, como aluguel e energia?</summary>
+          <div class="faq-resposta"><p>Sim. Contas a pagar podem ser cadastradas como recorrentes mensais, e as compras de fornecedores geram a conta correspondente. O dashboard mostra o que vence nos próximos dias.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Tem backup dos dados?</summary>
+          <div class="faq-resposta"><p>Sim. Em Configurações e backup você exporta uma cópia dos dados para guardar onde quiser e pode restaurá-la depois. Como nesta versão os dados vivem no navegador, recomendamos exportar o backup com frequência — limpar os dados do navegador apaga o que estiver salvo só nele.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Emite nota fiscal?</summary>
+          <div class="faq-resposta"><p>Não. Nesta versão o LavaGestão não emite nota fiscal (NF-e/NFS-e) em nenhum plano. Ele organiza a operação e o financeiro do lava-jato; a emissão de notas continua sendo feita pelo seu emissor ou contador atual.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Quanto custa?</summary>
+          <div class="faq-resposta"><p>Os planos Essencial, Profissional e Empresarial estão com preço sob consulta durante a homologação. Fale com a CTRL+3 pelo WhatsApp <a href="https://wa.me/552129410844" target="_blank" rel="noopener">(21) 2941-0844</a> ou pelo e-mail <a href="mailto:contato@ctrl3.com.br">contato@ctrl3.com.br</a> e você recebe o valor total antes de qualquer contratação — sem surpresa depois.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Como é o suporte?</summary>
+          <div class="faq-resposta"><p>O suporte é direto com a CTRL+3, empresa que desenvolve o LavaGestão, pelo WhatsApp (21) 2941-0844 e pelo e-mail contato@ctrl3.com.br. Dentro do sistema também há o módulo Ajuda/FAQ com o guia de cada parte.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section class="secao secao-alternada" id="contato">
+    <div class="container">
+      <div class="secao-cabecalho">
+        <p class="secao-rotulo">Contato</p>
+        <h2>Fale com a CTRL+3</h2>
+        <p>Preencha e escolha como enviar: o formulário abre o seu aplicativo de e-mail ou o WhatsApp já com a mensagem pronta. Nada é enviado por este site — quem envia é você, ao confirmar no seu aplicativo.</p>
+      </div>
+      <form class="form-contato" id="form-contato" novalidate>
+        <div class="campo">
+          <label for="contato-nome">Seu nome</label>
+          <input type="text" id="contato-nome" name="nome" autocomplete="name" required maxlength="120">
+        </div>
+        <div class="campo">
+          <label for="contato-email">Seu e-mail</label>
+          <input type="email" id="contato-email" name="email" autocomplete="email" required maxlength="160">
+        </div>
+        <div class="campo">
+          <label for="contato-mensagem">Mensagem</label>
+          <textarea id="contato-mensagem" name="mensagem" rows="5" required maxlength="2000" placeholder="Ex.: tenho um lava-jato com 3 boxes e quero saber o valor do plano Profissional."></textarea>
+        </div>
+        <div class="campo-honeypot" aria-hidden="true">
+          <label for="contato-site">Não preencha este campo</label>
+          <input type="text" id="contato-site" name="site" tabindex="-1" autocomplete="off">
+        </div>
+        <label class="campo-aceite">
+          <input type="checkbox" id="contato-aceite" name="aceite" required>
+          <span>Li e concordo com a <a href="privacidade.html">política de privacidade</a> e autorizo a CTRL+3 a responder meu contato. A data e a hora deste aceite vão registradas na mensagem.</span>
+        </label>
+        <p class="form-erro" id="form-erro" role="alert" hidden></p>
+        <div class="form-acoes">
+          <button type="submit" class="btn btn-primario" data-canal="email">Enviar pelo meu e-mail</button>
+          <button type="submit" class="btn btn-secundario" data-canal="whatsapp">Enviar pelo WhatsApp</button>
+        </div>
+        <p class="form-nota" id="form-nota" hidden>Mensagem preparada no seu aplicativo. Depois de enviar, <a href="obrigado.html">veja o que acontece em seguida</a>.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <section class="cta-final">
+    <div class="container">
+      <h2>Veja o LavaGestão funcionando agora</h2>
+      <p>Abra o sistema em homologação, explore os módulos com dados de demonstração locais e, se fizer sentido para o seu lava-jato, fale com a CTRL+3.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primario" href="https://lavagestao.vercel.app/">Testar o sistema</a>
+        <a class="btn btn-secundario" href="mailto:contato@ctrl3.com.br?subject=LavaGest%C3%A3o%20%E2%80%94%20quero%20conhecer%20o%20sistema">contato@ctrl3.com.br</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <div class="rodape-grade">
+      <div class="rodape-marca">
+        <a class="logo" href="index.html" aria-label="LavaGestão — voltar ao início">
+          <span class="logo-marca" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><path d="M32 8c7 10 13 17.8 13 26a13 13 0 1 1-26 0c0-8.2 6-16 13-26z" fill="#2ee06f"/><path d="M28.5 29v14h10v5H23.5V29h5z" fill="#10161a"/></svg>
+          </span>
+          <span>Lava<em>Gestão</em></span>
+        </a>
+        <p>Sistema de gestão para lava-jato, desenvolvido por Allan Correa — <a href="https://contatoallancorrea.com.br" target="_blank" rel="noopener">CTRL+3</a>. Sistema em Python (Django), atualmente em desenvolvimento / homologação, com dados locais no navegador nesta versão.</p>
+      </div>
+      <nav aria-label="Contato">
+        <h3>Contato comercial</h3>
+        <ul>
+          <li><a href="mailto:contato@ctrl3.com.br">contato@ctrl3.com.br</a></li>
+          <li><a href="https://wa.me/552129410844" target="_blank" rel="noopener">WhatsApp (21) 2941-0844</a></li>
+          <li><a href="https://lavagestao.vercel.app/">Abrir o sistema</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Páginas legais">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="privacidade.html">Privacidade</a></li>
+          <li><a href="cookies.html">Cookies</a></li>
+          <li><button type="button" data-abrir-preferencias-cookies>Preferências de cookies</button></li>
+          <li><a href="termos.html">Termos de uso</a></li>
+          <li><a href="https://contatoallancorrea.com.br/projetos" target="_blank" rel="noopener">Projetos</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="rodape-base">
+      <p>© 2026 Allan de Melo Correa · CNPJ 64.255.574/0001-93<br>Itaguaí/RJ · <a href="mailto:dev@contatoallancorrea.com.br">dev@contatoallancorrea.com.br</a></p>
+      <p class="rodape-status">Status: em desenvolvimento / homologação</p>
+    </div>
+  </div>
+</footer>
+
+<a class="whatsapp-flutuante" href="https://wa.me/552129410844?text=Ol%C3%A1!%20Quero%20conhecer%20o%20LavaGest%C3%A3o." target="_blank" rel="noopener" aria-label="Falar com a CTRL+3 no WhatsApp (21) 2941-0844">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3a9.7 9.7 0 0 1-1.5-5.1C7.5 10.6 11.3 6.8 16 6.8s8.5 3.8 8.5 8.5-3.8 9.4-8.5 9.4zm4.7-6.9c-.3-.1-1.5-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.6.1a7.4 7.4 0 0 1-3.6-3.1c-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5l-.8-2c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a12.6 12.6 0 0 0 4.9 4.3c1.8.9 2.5 1 3.4.8.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg>
+</a>
+
+<script src="assets/js/cookies.js" defer></script>
+<script src="assets/js/landing.js" defer></script>
+<script src="assets/js/assistente.js" defer></script>
+</body>
+</html>

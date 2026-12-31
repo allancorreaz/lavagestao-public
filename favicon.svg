@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LavaGestão">
+  <rect width="64" height="64" rx="12" fill="#10161a"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="11" fill="none" stroke="#26323a" stroke-width="3"/>
+  <!-- gota -->
+  <path d="M32 10c6.5 9.2 12 16.4 12 24a12 12 0 1 1-24 0c0-7.6 5.5-14.8 12-24z" fill="#2ee06f"/>
+  <!-- letra L recortada na gota -->
+  <path d="M28.5 30v13h9.5v4.5H24V30h4.5z" fill="#10161a"/>
+</svg>
