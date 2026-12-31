@@ -19,6 +19,38 @@
 
   var BASE = [
     {
+      chaves: ["plano de assinatura", "planos de assinatura", "assinatura do cliente", "assinante", "assinantes", "mensalista", "plano mensal do lava", "saldo de lavagens", "mrr", "receita recorrente"],
+      resposta: "Os planos de assinatura são do SEU lava-jato, não do LavaGestão: você, dono, cria o plano e define nome, preço e quantas lavagens entram no mês. O sistema lança a mensalidade de cada assinante automaticamente em Contas a receber, sem duplicar, controla o saldo de lavagens, pode bloquear o saldo de quem ficar inadimplente e mostra assinantes e receita recorrente (MRR). Não confundir com os planos Essencial/Profissional/Empresarial do produto LavaGestão, que são sob consulta. Recurso novo, em homologação."
+    },
+    {
+      chaves: ["cotacao", "cotacoes", "pedido de compra", "pedidos de compra", "historico de preco", "recebimento parcial", "receber mercadoria"],
+      resposta: "Você monta a cotação com marca e fornecedor e compara pelo histórico de preço já pago. A cotação aprovada vira pedido de compra; no recebimento, parcial ou total, o que chegou entra no estoque e gera UMA conta a pagar, sem duplicar. Recurso novo, em homologação."
+    },
+    {
+      chaves: ["sugestao de compra", "o que comprar", "quanto comprar", "comprar produto", "assistente de compra", "necessidade de compra"],
+      resposta: "O assistente de compra por necessidade sugere o que e quanto comprar a partir do saldo e do consumo dos seus produtos. É sugestão: você confirma e isso pode virar cotação — nada é comprado sozinho. Recurso novo, em homologação."
+    },
+    {
+      chaves: ["desconto por cliente", "desconto padrao", "desconto do cliente", "desconto fiel", "desconto frota", "limite de desconto", "relatorio de desconto"],
+      resposta: "Cada cliente pode ter um desconto padrão cadastrado, aplicado na ordem de serviço. Cada perfil de acesso tem um limite de desconto que pode conceder, e há relatório de descontos do período. Recurso novo, em homologação."
+    },
+    {
+      chaves: ["cliente sumido", "clientes sumidos", "sumiu", "sumidos", "aniversariante", "aniversariantes", "aniversario do cliente", "trazer de volta"],
+      resposta: "A tela de clientes sumidos lista quem não volta há mais tempo do que o prazo que você define, com botão de WhatsApp já com a mensagem pronta para chamar de volta. Os aniversariantes do mês também aparecem. Recurso novo, em homologação."
+    },
+    {
+      chaves: ["perfil de acesso", "perfis de acesso", "perfil", "perfis", "permissao", "permissoes", "dono gerente recepcao lavador", "quem pode ver"],
+      resposta: "São quatro perfis — dono, gerente, recepção e lavador — com permissões conferidas no servidor. Com honestidade: nesta versão em homologação é um perfil local de demonstração, escolhido no aparelho; ainda não é login multiusuário na nuvem com senha por pessoa."
+    },
+    {
+      chaves: ["desligar agendamento", "desligar o agendamento", "desligar a agenda", "agendamento opcional", "agendamento", "sem agendamento", "so fila", "pedido de horario", "cliente agendar pelo link", "agendar pelo link"],
+      resposta: "O agendamento é opcional, com liga/desliga: desligado, a rotina fica só na fila de chegada. Ligado, você marca horários — e, somente se você liberar, o cliente pede horário pelo link público. Recurso novo, em homologação."
+    },
+    {
+      chaves: ["parcelado", "parcelada", "parcelas", "a prazo parcelado", "dividir em parcelas"],
+      resposta: "Venda a prazo gera Contas a receber parcelado e vinculado à ordem, sem duplicar. Você acompanha cada parcela, o vencimento e dá baixa quando o cliente paga."
+    },
+    {
       chaves: ["modulo dashboard", "modulo de dashboard", "o que e o dashboard", "dashboard faz", "tela inicial do sistema"],
       resposta: "O Dashboard é a tela inicial do sistema: lavagens e faturamento de hoje, da semana e do mês, caixa do dia, contas vencidas e a vencer, estoque baixo, boxes com contagem regressiva, próximos da fila e as metas semanal/mensal. Você abre e enxerga o dia inteiro de uma vez."
     },
@@ -32,7 +64,7 @@
     },
     {
       chaves: ["modulo clientes", "modulo de clientes", "clientes faz", "cadastro de cliente"],
-      resposta: "Clientes guarda contato, aniversário, pacote mensal com saldo, fidelidade e histórico de lavagens. Daqui saem os avisos de carro pronto e lembretes de cobrança pelo WhatsApp."
+      resposta: "Clientes guarda contato, aniversário, desconto padrão, assinatura do seu lava-jato com saldo de lavagens e histórico. Daqui saem os avisos de carro pronto e lembretes pelo WhatsApp — e a tela de clientes sumidos mostra quem não volta, com mensagem pronta."
     },
     {
       chaves: ["modulo veiculos", "modulo de veiculos", "veiculos faz", "cadastro de veiculo"],
@@ -48,7 +80,7 @@
     },
     {
       chaves: ["modulo fornecedores", "modulo de fornecedores", "fornecedores e compras", "como funciona compras"],
-      resposta: "Fornecedores e compras: você registra a compra uma vez e ela entra no estoque e gera a conta a pagar automaticamente."
+      resposta: "Fornecedores e compras: você registra a compra uma vez e ela entra no estoque e gera a conta a pagar automaticamente. Na v1.2 entraram também cotações e pedidos de compra (marca, fornecedor e histórico de preço; recebimento parcial/total com uma conta a pagar) e a sugestão de compra por necessidade — pergunte por “cotação” ou “o que comprar”."
     },
     {
       chaves: ["modulo contas a receber", "modulo de contas a receber", "receber faz", "como funciona o fiado"],
@@ -75,8 +107,8 @@
       resposta: "Configurações guarda empresa, boxes, metas, fila pública, automações ligáveis/desligáveis, perfis de acesso e backup completo exportável."
     },
     {
-      chaves: ["todos os modulos", "quais modulos", "lista de modulos", "o que o sistema tem"],
-      resposta: "São 15 módulos que conversam: Dashboard, Agenda/Fila, Ordens, Clientes, Veículos, Serviços, Estoque, Fornecedores/Compras, Receber, Pagar, Caixa, Funcionários/Comissões, Relatórios, Configurações e Ajuda. Pergunte por qualquer um, ex.: “o que faz o módulo de estoque?”."
+      chaves: ["todos os modulos", "quais modulos", "quais sao os modulos", "lista de modulos", "o que o sistema tem"],
+      resposta: "São módulos organizados que conversam: Dashboard, Agenda/Fila (agendamento opcional), Ordens, Clientes, Veículos, Serviços, Estoque, Fornecedores/Compras, Cotações e pedidos de compra, Receber, Pagar, Caixa, Funcionários/Comissões, Relatórios, Configurações, Ajuda — e os novos da v1.2: desconto por cliente, clientes sumidos e aniversariantes, perfis de acesso e planos de assinatura do seu lava-jato. Pergunte por qualquer um, ex.: “o que faz o módulo de estoque?”."
     },
     {
       chaves: ["plano essencial", "essencial oferece", "essencial tem"],
@@ -92,7 +124,7 @@
     },
     {
       chaves: ["comparar planos", "comparativo", "diferenca entre os planos", "qual plano"],
-      resposta: "Essencial = operação do dia. Profissional = + estoque automático, compras, pagar, comissões e DRE. Empresarial = + sob medida e relatórios avançados. Fila TV, QR do cliente, metas e tempo por lavagem estão em homologação, alocação por plano a confirmar. Nenhum plano emite nota fiscal nesta versão. Veja a tabela comparativa na seção Planos desta página."
+      resposta: "Essencial = operação do dia. Profissional = + estoque automático, compras, pagar, comissões e DRE. Empresarial = + sob medida e relatórios avançados. Fila TV, QR do cliente, metas, tempo por lavagem e os recursos novos da v1.2 (cotações/pedidos, desconto por cliente, clientes sumidos, perfis, planos de assinatura do seu lava-jato e agendamento opcional) estão em homologação, alocação por plano a confirmar. Nenhum plano emite nota fiscal nesta versão. Veja a tabela comparativa na seção Planos desta página."
     },
     {
       chaves: ["reembolso", "desistir", "desistencia", "cancelar plano", "devolucao"],
@@ -112,11 +144,11 @@
     },
     {
       chaves: ["plano", "essencial", "profissional", "empresarial", "diferenca"],
-      resposta: "São três planos previstos: Essencial (dashboard, agenda/fila, ordens, clientes, veículos, serviços, caixa e contas a receber); Profissional (tudo do Essencial + estoque com baixa automática, fornecedores/compras, contas a pagar, funcionários e comissões e relatórios completos); Empresarial (tudo do Profissional + boxes/usuários sob medida e relatórios avançados com DRE). Na página há um questionário rápido que recomenda o plano para a sua operação e uma tabela comparativa completa."
+      resposta: "São três planos do produto LavaGestão previstos: Essencial (dashboard, agenda/fila, ordens, clientes, veículos, serviços, caixa e contas a receber); Profissional (tudo do Essencial + estoque com baixa automática, fornecedores/compras, contas a pagar, funcionários e comissões e relatórios completos); Empresarial (tudo do Profissional + boxes/usuários sob medida e relatórios avançados com DRE) — preço sob consulta. Não confundir com os planos de assinatura que VOCÊ vende aos clientes do seu lava-jato: esses você cria, com nome e preço seus. Na página há um questionário rápido que recomenda o plano para a sua operação e uma tabela comparativa completa."
     },
     {
       chaves: ["funcionalidade", "recursos", "tem o que", "o que o sistema faz"],
-      resposta: "O LavaGestão tem 15 módulos: Dashboard, Agenda/Fila, Ordens de serviço, Clientes, Veículos, Serviços e pacotes, Estoque de produtos, Fornecedores e compras, Contas a receber, Contas a pagar, Caixa, Funcionários e comissões, Relatórios, Configurações e backup, e Ajuda/FAQ. Os módulos conversam: a ordem baixa o estoque, o fiado vira conta a receber e a compra entra no estoque gerando a conta a pagar. E há recursos novos em homologação: fila para TV, link do cliente com QR code, metas semanais/mensais e tempo por lavagem com alerta de atraso."
+      resposta: "O LavaGestão tem módulos organizados: Dashboard, Agenda/Fila, Ordens de serviço, Clientes, Veículos, Serviços e pacotes, Estoque, Fornecedores e compras, Cotações e pedidos de compra, Contas a receber, Contas a pagar, Caixa, Funcionários e comissões, Relatórios, Configurações e Ajuda/FAQ. Os módulos conversam: a ordem baixa o estoque, a venda a prazo vira contas a receber parcelado sem duplicar e o recebimento do pedido entra no estoque gerando uma conta a pagar. Recursos novos em homologação: fila para TV, link do cliente com QR code, metas, tempo por lavagem, desconto por cliente, clientes sumidos, perfis de acesso, planos de assinatura do seu lava-jato e agendamento opcional."
     },
     {
       chaves: ["nota fiscal", "nfe", "nf e", "nfse", "emite nota"],
@@ -128,7 +160,7 @@
     },
     {
       chaves: ["fiado", "prazo", "receber", "deve", "divida"],
-      resposta: "Ao finalizar uma ordem com pagamento a prazo, o sistema gera automaticamente uma conta a receber para o cliente, com vencimento. Você acompanha quem deve, o que venceu e dá baixa quando ele paga."
+      resposta: "Ao finalizar uma ordem com pagamento a prazo, o sistema gera automaticamente as parcelas em Contas a receber, vinculadas à ordem e sem duplicar. Você acompanha quem deve, o que venceu e dá baixa quando ele paga."
     },
     {
       chaves: ["pagar", "despesa", "aluguel", "conta de luz", "recorrente"],
@@ -176,7 +208,7 @@
     },
     {
       chaves: ["agenda", "agendar", "fila", "horario"],
-      resposta: "A Agenda/Fila organiza horários marcados e carros que chegam sem agendar, por box e ordem de chegada. Para agendar: abra Agenda/Fila, escolha o dia e o box, selecione cliente, veículo e serviço — na hora do atendimento, a agenda vira ordem de serviço. A fila também pode ir para a TV da recepção e o cliente acompanha pelo link com QR code."
+      resposta: "A Agenda/Fila organiza a fila de chegada por box e ordem de chegada. O agendamento de horários é opcional (liga/desliga): ligado, você marca cliente, veículo, serviço e box — e, só se liberar, o cliente pede horário pelo link público. Desligado, fica só a fila. A fila também pode ir para a TV da recepção e o cliente acompanha pelo link com QR code."
     },
     {
       chaves: ["ordem", "abrir ordem", "como faco", "como funciona", "passo"],
@@ -196,7 +228,7 @@
     },
     {
       chaves: ["login", "usuario", "senha", "multiusuario"],
-      resposta: "Ainda não há login nesta versão: como os dados são locais no navegador, o acesso é direto no aparelho. A estrutura de planos já prevê usuários por plano para a versão com servidor, que ainda está em desenvolvimento."
+      resposta: "Login multiusuário na nuvem, ainda não. Existem os perfis de acesso (dono, gerente, recepção e lavador) com permissões no servidor, mas como perfil local de demonstração, escolhido no aparelho — sem senha por pessoa. A estrutura de planos já prevê usuários por plano para a versão com login."
     },
     {
       chaves: ["implantacao", "comecar", "contratar", "testar", "demonstracao", "homologacao"],
@@ -267,7 +299,7 @@
     '<div class="assistente-sugestoes" aria-label="Perguntas sugeridas">' +
     "<button type=\"button\">Quanto custa?</button>" +
     "<button type=\"button\">Quais são os módulos?</button>" +
-    "<button type=\"button\">Tem fila para TV?</button>" +
+    "<button type=\"button\">Plano de assinatura é do lava-jato?</button>" +
     "<button type=\"button\">Como começo?</button>" +
     "</div>" +
     '<form class="assistente-form" id="assistente-form">' +
