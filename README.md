@@ -7,7 +7,7 @@
 ║  do seu lava-jato em um só lugar.                            ║
 ║                                                              ║
 ║  Status: em desenvolvimento / homologação                    ║
-║  CTRL+3 · contato@ctrl3.com.br · WhatsApp (21) 2941-0844     ║
+║  Allan de Melo Correa · dev@contatoallancorrea.com.br · WhatsApp (21) 97486-7618     ║
 ╚══════════════════════════════════════════════════════════════╝
 ```
 
@@ -20,7 +20,7 @@
 
 ## O que é o LavaGestão
 
-O LavaGestão é o sistema de gestão de lava-jato da **CTRL+3**. Ele foi feito para acabar com o caderno, a planilha solta e o "depois eu lanço": agenda e fila de atendimento, ordens de serviço, clientes e veículos, estoque de produtos, contas a receber e a pagar, caixa do dia, comissões da equipe e relatórios — tudo conectado, no celular, no tablet ou no computador.
+O LavaGestão é o sistema de gestão de lava-jato do **Allan de Melo Correa**. Ele foi feito para acabar com o caderno, a planilha solta e o "depois eu lanço": agenda e fila de atendimento, ordens de serviço, clientes e veículos, estoque de produtos, contas a receber e a pagar, caixa do dia, comissões da equipe e relatórios — tudo conectado, no celular, no tablet ou no computador.
 
 Por dentro, é um sistema **Python (Django + SQLite)**, com regras de negócio, importação de planilhas, relatórios, automações e assistente escritos em Python e cobertos por testes automatizados. A interface é responsiva (de 320 px a 1440 px), com menus recolhíveis e identidade visual grafite + verde, pensada para leitura rápida mesmo no movimento do pátio.
 
@@ -28,7 +28,7 @@ Por dentro, é um sistema **Python (Django + SQLite)**, com regras de negócio, 
 
 ## Descubra se o sistema serve para você
 
-Na landing há um **questionário rápido — “Descubra se o sistema serve para você”**: algumas perguntas sobre o porte e a rotina do seu lava-jato (quantos carros por dia, tamanho da equipe, como controla estoque e contas hoje) e ele **recomenda o plano** mais adequado — Essencial, Profissional ou Empresarial. Sem cadastro forçado e sem preço escondido atrás de formulário: condições são sob consulta, direto com a CTRL+3.
+Na landing há um **questionário rápido — “Descubra se o sistema serve para você”**: algumas perguntas sobre o porte e a rotina do seu lava-jato (quantos carros por dia, tamanho da equipe, como controla estoque e contas hoje) e ele **recomenda o plano** mais adequado — Essencial, Profissional ou Empresarial. Sem cadastro forçado e sem preço escondido atrás de formulário: condições são sob consulta, direto com o Allan.
 
 ## Assistente por regras (sem IA)
 
@@ -75,7 +75,7 @@ E para começar sem digitar tudo de novo: o LavaGestão **importa CSV** (cliente
 
 ## Planos
 
-Condições e valores **sob consulta** — faça o questionário na landing ou fale com a CTRL+3 para o plano certo para o tamanho da sua operação:
+Condições e valores **sob consulta** — faça o questionário na landing ou fale com o Allan para o plano certo para o tamanho da sua operação:
 
 | Plano | Indicado para |
 |-------|---------------|
@@ -83,12 +83,12 @@ Condições e valores **sob consulta** — faça o questionário na landing ou f
 | **Profissional** | Operação com equipe, estoque controlado e financeiro completo (receber/pagar). |
 | **Empresarial** | Quem precisa de relatórios avançados, comissões e acompanhamento gerencial próximo. |
 
-> Sem preço de vitrine: o valor depende do porte e do acompanhamento contratado. Chame no WhatsApp (21) 2941-0844 ou escreva para contato@ctrl3.com.br.
+> Sem preço de vitrine: o valor depende do porte e do acompanhamento contratado. Chame no WhatsApp (21) 97486-7618 ou escreva para dev@contatoallancorrea.com.br.
 
 ## Perguntas frequentes
 
 **1. Como conheço o sistema?**
-Pela landing pública e falando com a CTRL+3: apresentamos o sistema em homologação assistida, com dados de demonstração marcados, e o questionário da página já recomenda o plano para o seu porte.
+Pela landing pública e falando com o Allan: ele apresenta o sistema em homologação assistida, com dados de demonstração marcados, e o questionário da página já recomenda o plano para o seu porte.
 
 **2. Os dados de demonstração são reais?**
 Não. São dados de exemplo, claramente marcados como demonstração, para conhecer os módulos. Dá para restaurar a demonstração ou limpar tudo nas Configurações.
@@ -112,23 +112,23 @@ Não. É um assistente **por regras**, sem LLM: respostas determinísticas a par
 Sim. Cada automação é ligável/desligável individualmente nas Configurações, e cada execução fica registrada para você conferir o que o sistema fez sozinho.
 
 **9. Quanto custa?**
-Os planos Essencial, Profissional e Empresarial são sob consulta, conforme o porte da operação. Faça o questionário na landing ou fale com a CTRL+3 pelo WhatsApp (21) 2941-0844 ou contato@ctrl3.com.br.
+Os planos Essencial, Profissional e Empresarial são sob consulta, conforme o porte da operação. Faça o questionário na landing ou fale com o Allan pelo WhatsApp (21) 97486-7618 ou dev@contatoallancorrea.com.br.
 
 **10. Já emite nota fiscal?**
 Ainda não. NF-e/NFS-e e integração de pagamentos estão no roadmap, depois da homologação da base do sistema. Preferimos entregar cada etapa testada a prometer o que ainda não funciona.
 
 ## Sobre este repositório
 
-Este é o repositório **público de apresentação** do LavaGestão: a landing page, o questionário de recomendação de plano e o assistente por regras da página. O **código-fonte completo** do sistema (Django/Python) fica no repositório privado da CTRL+3. Nada aqui expõe dados de clientes, preços internos ou segredos.
+Este é o repositório **público de apresentação** do LavaGestão: a landing page, o questionário de recomendação de plano e o assistente por regras da página. O **código-fonte completo** do sistema (Django/Python) fica no repositório privado do Allan. Nada aqui expõe dados de clientes, preços internos ou segredos.
 
 O estado da entrega, item a item, está em [`CHECKLIST.md`](CHECKLIST.md).
 
 ## Contato
 
-**CTRL+3** — tecnologia para o seu negócio
+**Allan de Melo Correa** — desenvolvedor full-stack
 
-- E-mail: contato@ctrl3.com.br
-- WhatsApp: (21) 2941-0844
+- E-mail: dev@contatoallancorrea.com.br
+- WhatsApp: (21) 97486-7618
 - Landing: https://allancorreaz.github.io/lavagestao-public/
 - Sistema (demonstração): https://lavagestao.vercel.app/
 

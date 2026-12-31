@@ -7,8 +7,8 @@
 (function () {
   "use strict";
 
-  var WHATSAPP = "552129410844";
-  var EMAIL = "contato@ctrl3.com.br";
+  var WHATSAPP = "5521974867618";
+  var EMAIL = "dev@contatoallancorrea.com.br";
 
   /* ---------------- Questionário ---------------- */
   var form = document.getElementById("questionario");
@@ -83,10 +83,10 @@
         html += "<p><strong>Não cobre (sendo honesto):</strong></p>" + lista(naoCobertos.map(function (item) {
           return item === "Emitir nota fiscal"
             ? "Emitir nota fiscal — o LavaGestão não emite nota fiscal nesta versão, em nenhum plano."
-            : item + " — disponível em plano superior; fale com a CTRL+3 para avaliar.";
+            : item + " — disponível em plano superior; fale com o Allan para avaliar.";
         }));
       }
-      html += "<p>O preço é sob consulta: a CTRL+3 informa o valor total antes de " +
+      html += "<p>O preço é sob consulta: o Allan informa o valor total antes de " +
         "qualquer contratação. Envie este resumo e receba a proposta:</p>";
 
       var resumo = "Olá! Fiz o questionário do LavaGestão.\n" +

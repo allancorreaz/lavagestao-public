@@ -1,6 +1,6 @@
 # LavaGestão
 
-> Sistema completo de gestão para lava-jato, desenvolvido por Allan de Melo Correa (CNPJ 64.255.574/0001-93, Itaguaí/RJ) sob a marca CTRL+3. Sistema em Python (Django), atualmente em desenvolvimento / homologação: nesta versão os dados ficam salvos localmente no navegador do usuário, sem backend multiusuário em produção e sem emissão de nota fiscal.
+> Sistema completo de gestão para lava-jato, desenvolvido por Allan de Melo Correa (CNPJ 64.255.574/0001-93, Itaguaí/RJ). Sistema em Python (Django), atualmente em desenvolvimento / homologação: nesta versão de homologação os dados ficam no banco do sistema (SQLite local ou demonstração), sem backend multiusuário em produção e sem emissão de nota fiscal.
 
 ## O que faz
 - 15 módulos: Dashboard, Agenda/Fila, Ordens de serviço, Clientes, Veículos, Serviços e pacotes, Estoque de produtos (baixa automática pela ficha técnica do serviço), Fornecedores e compras (entrada no estoque + conta a pagar), Contas a receber (venda a prazo/fiado gera conta automaticamente), Contas a pagar, Caixa, Funcionários e comissões, Relatórios, Configurações e backup, Ajuda/FAQ.
@@ -16,8 +16,8 @@
 - Sem analytics, sem cookies de publicidade ou rastreamento neste site.
 
 ## Contato
-- E-mail comercial: contato@ctrl3.com.br
-- WhatsApp: (21) 2941-0844 (https://wa.me/552129410844)
+- E-mail comercial: dev@contatoallancorrea.com.br
+- WhatsApp: (21) 97486-7618 (https://wa.me/5521974867618)
 - Portfólio: https://contatoallancorrea.com.br
 
 ## Páginas

@@ -1,4 +1,4 @@
-# Checklist CTRL+3 — LavaGestão (landing e entrega)
+# Checklist de landing page — LavaGestão (landing e entrega)
 
 Checklist de landing page/entrega aplicado ao LavaGestão, item a item, com estado honesto:
 
@@ -21,13 +21,13 @@ Privacidade · Cookies · Preferências de cookies · Termos de uso · Projetos
 | CTA no topo da página | Verificar na publicação | CTA previsto (questionário/WhatsApp); conferir visibilidade sem rolar, no celular e no computador. |
 | Questionário “Descubra se o sistema serve para você” recomendando plano | Verificar na publicação | Regras documentadas (Essencial/Profissional/Empresarial, sob consulta); testar o fluxo completo publicado. |
 | Assistente por regras na landing (sem IA/LLM) | Verificar na publicação | Respostas por regras documentadas; testar perguntas frequentes e o “não sei responder”. |
-| WhatsApp circular fixo no celular | Verificar na publicação | Botão flutuante previsto para (21) 2941-0844; conferir que não cobre conteúdo nem o banner de cookies. |
+| WhatsApp circular fixo no celular | Verificar na publicação | Botão flutuante previsto para (21) 97486-7618; conferir que não cobre conteúdo nem o banner de cookies. |
 | Página de obrigado após contato/formulário | Verificar na publicação | Prevista; só vale se o formulário enviar de verdade ou disser claramente o que acontece (sem fingir envio). |
 | FAQ | Feito (conteúdo) / verificar na publicação | Perguntas e respostas escritas no README público; conferir publicação e funcionamento no celular. |
 | Depoimentos | N/A | Sem clientes/depoimentos reais para exibir; **não inventar**. Reavaliar quando houver depoimento real autorizado. |
 | Métricas/números de resultado | N/A | Sem métricas reais do produto em homologação; **não inventar**. |
 | Preços na página | N/A | Planos sob consulta, por decisão do produto; sem preço de vitrine. |
-| Contato no rodapé | Feito (documentado) / verificar na publicação | Rodapé padrão acima + contato@ctrl3.com.br e WhatsApp (21) 2941-0844; conferir em todas as páginas. |
+| Contato no rodapé | Feito (documentado) / verificar na publicação | Rodapé padrão acima + dev@contatoallancorrea.com.br e WhatsApp (21) 97486-7618; conferir em todas as páginas. |
 | Página 404 própria | Verificar na publicação | Prevista com volta para a página inicial e contato; testar URL inexistente no GitHub Pages. |
 
 ## 2. Visual e celular
@@ -63,11 +63,11 @@ Privacidade · Cookies · Preferências de cookies · Termos de uso · Projetos
 | Texto alternativo (`alt`) nas imagens | Verificar na publicação | Alt descritivo; imagem decorativa com alt vazio. |
 | Open Graph e Twitter Cards | Verificar na publicação | Título, descrição e imagem de compartilhamento; testar a prévia do link. |
 | `sitemap.xml` | Verificar na publicação | Gerar com as páginas públicas e conferir acesso pela URL publicada. |
-| `robots.txt` (incl. robôs de IA) | Verificar na publicação | Permitir indexação do público e declarar a política para robôs de IA conforme decisão da CTRL+3; nada interno indexável. |
+| `robots.txt` (incl. robôs de IA) | Verificar na publicação | Permitir indexação do público e declarar a política para robôs de IA conforme decisão do Allan; nada interno indexável. |
 | `llms.txt` | Verificar na publicação | Resumo honesto do produto para IAs, sem preço/depoimento inventado. |
 | JSON-LD (dados estruturados) | Verificar na publicação | Organização/produto/FAQ apenas com dados reais; sem avaliação, preço ou depoimento inventados. |
-| Google Meu Negócio | Pendência externa | Depende de conta/decisão da CTRL+3/Allan; não criado por esta entrega. |
-| Envio do sitemap ao Google (Search Console) | Pendência externa | Depende de conta e verificação de propriedade por Allan/CTRL+3. |
+| Google Meu Negócio | Pendência externa | Depende de conta/decisão do Allan/Allan; não criado por esta entrega. |
+| Envio do sitemap ao Google (Search Console) | Pendência externa | Depende de conta e verificação de propriedade por Allan/Allan de Melo Correa. |
 | Envio do sitemap ao Bing | Pendência externa | Allan não tem conta no Bing; nenhuma conta foi criada. |
 
 ## 5. Segurança
@@ -84,7 +84,7 @@ Privacidade · Cookies · Preferências de cookies · Termos de uso · Projetos
 | Arquivos internos inacessíveis (404) | Verificar na publicação | Nada de banco, backup, `.env` ou código do sistema na landing pública; testar URLs internas óbvias. |
 | 2FA nas contas (GitHub etc.) | Pendência externa | Depende de Allan ativar nas contas dele. |
 | Backup/exportação no sistema | Feito (documentado) / verificar na publicação | Exportação JSON completa + CSV por módulo e arquivo SQLite; testar exportar e reimportar. |
-| Alerta de queda do site | Pendência externa | Depende de serviço/conta de monitoramento escolhidos por Allan/CTRL+3. |
+| Alerta de queda do site | Pendência externa | Depende de serviço/conta de monitoramento escolhidos por Allan/Allan de Melo Correa. |
 
 ## 6. Privacidade e lei
 
@@ -109,22 +109,22 @@ Privacidade · Cookies · Preferências de cookies · Termos de uso · Projetos
 | Domínio próprio | N/A | Allan não tem domínio para este projeto; não comprar/registrar sem decisão dele. |
 | Subdomínio gratuito | Feito (definido) / verificar na publicação | Landing em https://allancorreaz.github.io/lavagestao-public/ (GitHub Pages). |
 | Sistema Django no GitHub Pages | N/A | GitHub Pages não executa Python; sistema roda local/servidor Python. Landing é estática, sem fingir o contrário. |
-| Medição desligada, pronta sem token | Feito (decisão) | Nenhum token de medição ativo; estrutura só liga após aceite + token de Allan/CTRL+3. |
+| Medição desligada, pronta sem token | Feito (decisão) | Nenhum token de medição ativo; estrutura só liga após aceite + token de Allan/Allan de Melo Correa. |
 | Formulário e botões testados | Verificar na publicação | Testar CTA, WhatsApp, questionário, assistente, banner e formulário no celular e no computador. |
-| Créditos/rodapé padrão | Feito (documentado) / verificar na publicação | Rodapé padrão CTRL+3/Allan em todas as páginas (topo deste checklist). |
+| Créditos/rodapé padrão | Feito (documentado) / verificar na publicação | Rodapé padrão do portfólio pessoal/Allan em todas as páginas (topo deste checklist). |
 | Código nos repositórios de Allan | Feito (estrutura) | Privado `allancorreaz/lavagestao` (código completo) e público `allancorreaz/lavagestao-public` (vitrine). |
 | Documentação entregue | Feito | README privado/público, `docs/ARQUITETURA.md`, `docs/IMPORTACAO.md`, `CHANGELOG.md` e este checklist. |
 | Imagens reais da interface | Pendência externa | Gerar `dashboard-desktop.png` e `dashboard-celular.png` da interface real antes de divulgar. |
 
 ## Resultado final
 
-**Aprovado com pendências externas** — no que depende de documentação, arquitetura e decisões do produto. Os itens marcados **“verificar na publicação”** só viram “Feito” depois de conferidos na landing/sistema no ar (celular e computador), e as **pendências externas** (imagens reais, Google Meu Negócio, Search Console, Bing — Allan não tem conta —, 2FA de Allan, alerta de queda e logs da hospedagem) dependem de Allan/CTRL+3 ou de terceiros.
+**Aprovado com pendências externas** — no que depende de documentação, arquitetura e decisões do produto. Os itens marcados **“verificar na publicação”** só viram “Feito” depois de conferidos na landing/sistema no ar (celular e computador), e as **pendências externas** (imagens reais, Google Meu Negócio, Search Console, Bing — Allan não tem conta —, 2FA de Allan, alerta de queda e logs da hospedagem) dependem de Allan/Allan de Melo Correa ou de terceiros.
 
 Nada aqui foi marcado como feito sem verificação, e nenhum preço, depoimento ou métrica foi inventado.
 
 ---
 
-**CTRL+3** · contato@ctrl3.com.br · WhatsApp (21) 2941-0844
+**Allan de Melo Correa** · dev@contatoallancorrea.com.br · WhatsApp (21) 97486-7618
 
 © 2026 Allan de Melo Correa · CNPJ 64.255.574/0001-93 / Itaguaí/RJ · dev@contatoallancorrea.com.br
 Privacidade · Cookies · Preferências de cookies · Termos de uso · Projetos

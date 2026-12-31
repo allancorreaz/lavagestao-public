@@ -2,13 +2,13 @@
  * LavaGestão — assistente por regras (sem API de IA).
  * Base de conhecimento local em JavaScript: responde sobre módulos, planos,
  * preço sob consulta, implantação, suporte e como fazer as tarefas comuns.
- * Fora da base, diz que não sabe e oferece WhatsApp/e-mail da CTRL+3.
+ * Fora da base, diz que não sabe e oferece WhatsApp/e-mail do Allan.
  */
 (function () {
   "use strict";
 
-  var WHATSAPP = "https://wa.me/552129410844";
-  var EMAIL = "contato@ctrl3.com.br";
+  var WHATSAPP = "https://wa.me/5521974867618";
+  var EMAIL = "dev@contatoallancorrea.com.br";
 
   function normalizar(texto) {
     return texto.toLowerCase()
@@ -20,7 +20,7 @@
   var BASE = [
     {
       chaves: ["preco", "custa", "valor", "quanto", "mensalidade", "plano custa"],
-      resposta: "Os planos Essencial, Profissional e Empresarial estão com preço sob consulta durante a homologação. A CTRL+3 informa o valor total antes de qualquer contratação, sem surpresa depois. Quer que eu te passe o WhatsApp? É o (21) 2941-0844 — ou escreva para " + EMAIL + "."
+      resposta: "Os planos Essencial, Profissional e Empresarial estão com preço sob consulta durante a homologação. O Allan informa o valor total antes de qualquer contratação, sem surpresa depois. Quer que eu te passe o WhatsApp? É o (21) 97486-7618 — ou escreva para " + EMAIL + "."
     },
     {
       chaves: ["plano", "essencial", "profissional", "empresarial", "diferenca"],
@@ -76,11 +76,11 @@
     },
     {
       chaves: ["implantacao", "comecar", "contratar", "testar", "demonstracao", "homologacao"],
-      resposta: "O LavaGestão está em homologação: você já pode abrir o sistema pelo botão 'Testar o sistema' aqui da página e explorar os módulos com dados de demonstração locais. Para contratar ou tirar dúvidas de implantação, fale com a CTRL+3 no WhatsApp (21) 2941-0844 ou em " + EMAIL + "."
+      resposta: "O LavaGestão está em homologação: você já pode abrir o sistema pelo botão 'Testar o sistema' aqui da página e explorar os módulos com dados de demonstração locais. Para contratar ou tirar dúvidas de implantação, fale com o Allan no WhatsApp (21) 97486-7618 ou em " + EMAIL + "."
     },
     {
       chaves: ["suporte", "ajuda", "contato", "falar", "telefone", "email", "whatsapp"],
-      resposta: "O suporte é direto com a CTRL+3: WhatsApp (21) 2941-0844 e e-mail " + EMAIL + ". Dentro do sistema também há o módulo Ajuda/FAQ com o guia de cada parte."
+      resposta: "O suporte é direto com o Allan: WhatsApp (21) 97486-7618 e e-mail " + EMAIL + ". Dentro do sistema também há o módulo Ajuda/FAQ com o guia de cada parte."
     },
     {
       chaves: ["caixa", "fechar caixa", "pix", "cartao"],
@@ -113,7 +113,7 @@
       }
     });
     if (melhor) return melhor.resposta;
-    return "Essa eu não sei responder com segurança — sou um assistente simples, com respostas prontas sobre o LavaGestão, e prefiro não inventar. Fale direto com a CTRL+3 no WhatsApp (21) 2941-0844 ou pelo e-mail " + EMAIL + " que eles te respondem.";
+    return "Essa eu não sei responder com segurança — sou um assistente simples, com respostas prontas sobre o LavaGestão, e prefiro não inventar. Fale direto com o Allan no WhatsApp (21) 97486-7618 ou pelo e-mail " + EMAIL + " que eles te respondem.";
   }
 
   /* ---------------- Interface ---------------- */
@@ -190,7 +190,7 @@
     if (!saudou) {
       saudou = true;
       adicionarMensagem(
-        "Olá! Sou o assistente do LavaGestão. Respondo dúvidas sobre módulos, planos, preço, implantação e como usar o sistema. Se eu não souber, te passo o contato da CTRL+3.",
+        "Olá! Sou o assistente do LavaGestão. Respondo dúvidas sobre módulos, planos, preço, implantação e como usar o sistema. Se eu não souber, te passo o contato do Allan.",
         "bot"
       );
     }

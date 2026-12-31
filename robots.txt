@@ -1,4 +1,4 @@
-# LavaGestão — CTRL+3
+# LavaGestão — Allan de Melo Correa
 User-agent: *
 Allow: /
 
