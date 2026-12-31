@@ -1,8 +1,10 @@
 /*
  * LavaGestão — assistente por regras (sem API de IA).
- * Base de conhecimento local em JavaScript: responde sobre módulos, planos,
- * preço sob consulta, implantação, suporte e como fazer as tarefas comuns.
- * Fora da base, diz que não sabe e oferece WhatsApp/e-mail do Allan.
+ * ALDO consultivo: abre perguntando o que a pessoa busca, conduz a descoberta
+ * do plano uma pergunta por vez (chips do passo + texto livre), resume,
+ * recomenda plano sob consulta e encaminha por e-mail guiado/WhatsApp com
+ * confirmação. Conhece termos/privacidade/cookies e obedece comandos de
+ * página (seções, menu, topo, cookies, tela cheia, formulário). Sem IA.
  */
 (function () {
   "use strict";
@@ -272,7 +274,415 @@
     return "Essa eu não sei responder com segurança — sou um assistente simples, com respostas prontas sobre o LavaGestão, e prefiro não inventar. Fale direto com o Allan no WhatsApp (21) 97486-7618 ou pelo e-mail " + EMAIL + " que ele te responde.";
   }
 
-  /* ---------------- Interface ---------------- */
+  /* ============ ALDO CONSULTIVO (descoberta + e-mail guiado + comandos) ============
+   * Motor puro por regras, sem DOM: o mesmo código roda no navegador e na
+   * simulação automatizada (Node). Uma pergunta por vez, chips do passo,
+   * memória curta, voltar/corrigir/cancelar, fora do roteiro retoma o fio.
+   * Nunca inventa preço/função; e-mail/WhatsApp só abrem com confirmação. */
+  var SECOES = [
+    [["modulos", "modulo"], "modulos", "Módulos"],
+    [["planos", "plano", "precos"], "planos", "Planos"],
+    [["faq", "perguntas frequentes", "duvidas"], "faq", "Perguntas frequentes"],
+    [["contato", "formulario"], "contato", "Contato"],
+    [["como funciona", "como-funciona"], "como-funciona", "Como funciona"],
+    [["telas", "galeria", "prints"], "telas", "Telas do sistema"],
+    [["problemas"], "problemas", "Problemas que resolve"],
+    [["importacao", "importar csv"], "importacao", "Importação"],
+    [["descubra", "questionario"], "descubra", "Descubra se serve para você"]
+  ];
+  var LEGAL = {
+    termos: "Termos de uso, em resumo honesto: o LavaGestão está em homologação, roda no navegador com dados salvos localmente no seu aparelho, sem login multiusuário e sem emissão de nota fiscal em nenhum plano. Os planos Essencial, Profissional e Empresarial são a estrutura prevista, com preço sob consulta — nenhum valor é cobrado sem ser informado antes, e nenhum pagamento é solicitado por este site. Em contratação paga futura fora do estabelecimento, vale a desistência em até 7 dias corridos (art. 49 do CDC). Você é responsável pelos dados que cadastra, inclusive de clientes e funcionários. Não é permitido burlar limites, revender o acesso sem autorização ou usar para fins ilícitos. Sem garantia de SLA nesta fase. O texto completo está na página de Termos de uso — quer que eu abra?",
+    privacidade: "Privacidade, em resumo: nesta homologação os dados cadastrados ficam no banco do sistema (SQLite local ou a base de demonstração, com dados fictícios que podem ser reiniciados). Este site não usa cookies de publicidade nem rastreamento e não carrega medição de audiência. O formulário de contato não envia nada sozinho: abre o seu e-mail ou WhatsApp com a mensagem pronta, e só recebemos o que você efetivamente enviar, usado apenas para responder e, se você pedir, enviar proposta. Não vendemos nem compartilhamos dados para publicidade. Você pode pedir confirmação, acesso, correção ou exclusão dos dados de contato pelo e-mail " + EMAIL + " (LGPD). O texto completo está na Política de privacidade — quer que eu abra?",
+    cookies: "Cookies, em resumo: só armazenamento essencial do navegador — guardar os dados do sistema nesta homologação e lembrar a sua escolha no banner. Nada de publicidade, rastreamento ou analytics nesta versão: mesmo aceitando a categoria Estatística, nenhuma medição é carregada, só a preferência fica registrada. Recusar não limita função nenhuma. Você muda a escolha quando quiser em Preferências de cookies. Quer que eu abra as preferências agora ou a Política de cookies?"
+  };
+  var PASSOS = [
+    { campo: "carros", rotulo: "Carros por dia",
+      pergunta: "Quantos carros você lava por dia, mais ou menos?",
+      opcoes: ["Até 10 por dia", "11 a 30 por dia", "Mais de 30 por dia", "Ainda vou abrir"],
+      nota: function (v) {
+        return v === "Mais de 30 por dia"
+          ? "Volume alto pede fila organizada por box e tempo por lavagem com contagem — é o módulo Agenda/Fila com Ordens de serviço."
+          : "Com esse volume, o Dashboard já mostra lavagens e faturamento do dia, da semana e do mês sem você somar nada na mão.";
+      } },
+    { campo: "modo", rotulo: "Fila ou agendamento",
+      pergunta: "Hoje o cliente chega e espera na fila, ou você trabalha com horário marcado?",
+      opcoes: ["Fila de chegada", "Agendamento", "Os dois", "Ainda não sei"],
+      nota: function (v) {
+        return v === "Fila de chegada"
+          ? "Então dá para deixar o agendamento desligado: a rotina fica só na fila de chegada, com link/QR para o cliente acompanhar a posição."
+          : "O agendamento é opcional (liga/desliga): ligado, você marca por box e, só se liberar, o cliente pede horário pelo link público.";
+      } },
+    { campo: "controle", rotulo: "Controle atual",
+      pergunta: "Hoje você controla clientes e contas como: planilha, caderno/WhatsApp, outro sistema ou nada ainda?",
+      opcoes: ["Planilha", "Caderno / WhatsApp", "Outro sistema", "Nada ainda"],
+      nota: function (v) {
+        return v === "Planilha"
+          ? "Boa notícia: todos os módulos importam CSV com modelo baixável e validação linha a linha — você não digita tudo de novo."
+          : "O LavaGestão junta clientes, veículos, ordens, caixa e contas num lugar só, para sair do controle espalhado.";
+      } },
+    { campo: "assinatura", rotulo: "Planos de assinatura",
+      pergunta: "Você quer vender plano de assinatura para os seus clientes (mensalista com saldo de lavagens)?",
+      opcoes: ["Sim, quero", "Já tenho mensalistas", "Não preciso", "Quero entender"],
+      nota: function (v) {
+        return v === "Não preciso"
+          ? "Sem problema: assinatura é opcional. O resto do sistema funciona igual."
+          : "Nesse módulo você cria o plano do SEU lava-jato (nome, preço e lavagens/mês seus): o sistema lança a mensalidade em Contas a receber sem duplicar, controla o saldo e pode bloquear quem ficar inadimplente. Não confundir com os planos do produto LavaGestão, sob consulta. Recurso em homologação.";
+      } },
+    { campo: "estoque", rotulo: "Estoque e compras",
+      pergunta: "Precisa controlar estoque e compras de produtos (shampoo, cera, pretinho…)?",
+      opcoes: ["Sim, preciso", "Não preciso", "Quero entender"],
+      nota: function (v) {
+        return v === "Não preciso"
+          ? "Então o plano de entrada já resolve a operação do dia, sem pagar por módulo que você não usa."
+          : "O Estoque baixa sozinho pela ficha técnica de cada serviço, avisa antes de acabar e a compra registrada entra no estoque gerando a conta a pagar. Tem ainda cotações, pedidos de compra e sugestão do que comprar. Isso entra a partir do plano Profissional.";
+      } },
+    { campo: "equipe", rotulo: "Boxes e funcionários",
+      pergunta: "Para fechar: quantos boxes e quantas pessoas trabalham com você?",
+      opcoes: ["Só eu, 1 box", "2 a 4 pessoas", "5 ou mais / vários boxes", "Prefiro escrever"],
+      nota: function () {
+        return "Com equipe, Funcionários e comissões calcula o percentual de cada um a partir das ordens entregues, e os perfis de acesso (dono, gerente, recepção, lavador) limitam quem vê o financeiro.";
+      } }
+  ];
+  function planoRecomendado(d) {
+    var pontos = 0;
+    if (d.carros === "11 a 30 por dia") pontos += 1;
+    if (d.carros === "Mais de 30 por dia") pontos += 2;
+    if (d.estoque && d.estoque !== "Não preciso") pontos += 1;
+    if (d.equipe === "2 a 4 pessoas") pontos += 1;
+    if (d.equipe === "5 ou mais / vários boxes") pontos += 3;
+    return pontos >= 4 ? "Empresarial" : pontos >= 1 ? "Profissional" : "Essencial";
+  }
+  function resumoDescoberta(d) {
+    var linhas = PASSOS.filter(function (p) { return d[p.campo]; })
+      .map(function (p) { return "• " + p.rotulo + ": " + d[p.campo]; });
+    return "Pelo que você me contou:\n" + linhas.join("\n") +
+      "\n\nPlano que faz sentido para você: " + planoRecomendado(d) +
+      " (preço sob consulta — o Allan informa o valor total antes de qualquer contratação, sem surpresa). " +
+      "O sistema está em homologação e nenhum pagamento é pedido pelo site.";
+  }
+  function textoEncaminhamento(d) {
+    return "Olá, Allan! Conversei com o ALDO no site do LavaGestão.\n" +
+      PASSOS.filter(function (p) { return d[p.campo]; })
+        .map(function (p) { return p.rotulo + ": " + d[p.campo]; }).join("\n") +
+      "\nPlano recomendado pelo ALDO: " + planoRecomendado(d) +
+      "\nQuero saber o valor e como funciona a implantação.";
+  }
+  function novoEstado() {
+    return { etapa: "abertura", dados: {}, email: {}, corrigindo: null, historico: [] };
+  }
+  function saida(texto, chips, acao) {
+    return { texto: texto, chips: (chips || []).slice(0, 6), acao: acao || null };
+  }
+  function chipsPasso(passo, indice) {
+    var chips = passo.opcoes.slice(0, 4);
+    if (indice > 0) chips.push("Voltar");
+    chips.push("Cancelar");
+    return chips;
+  }
+  function perguntaPasso(estado, indice, prefixo) {
+    var passo = PASSOS[indice];
+    estado.etapa = "descoberta"; estado.indice = indice;
+    return saida((prefixo ? prefixo + "\n\n" : "") + passo.pergunta +
+      "\n(Toque numa opção ou escreva com suas palavras. Voltar e Cancelar funcionam a qualquer momento.)",
+      chipsPasso(passo, indice));
+  }
+  function interpretarPasso(passo, texto) {
+    var t = normalizar(texto);
+    for (var i = 0; i < passo.opcoes.length; i++) {
+      if (normalizar(passo.opcoes[i]) === t) return passo.opcoes[i];
+    }
+    var numero = t.match(/\d+/);
+    if (passo.campo === "carros") {
+      if (/ainda|abrir|comecar|novo/.test(t)) return "Ainda vou abrir";
+      if (numero) { var n = +numero[0]; return n <= 10 ? "Até 10 por dia" : n <= 30 ? "11 a 30 por dia" : "Mais de 30 por dia"; }
+      if (/pouco/.test(t)) return "Até 10 por dia";
+      if (/muito|bastante/.test(t)) return "Mais de 30 por dia";
+    }
+    if (passo.campo === "modo") {
+      if (/os dois|ambos/.test(t)) return "Os dois";
+      if (/fila|chegada|ordem de chegada/.test(t)) return "Fila de chegada";
+      if (/agend|horario|marcado/.test(t)) return "Agendamento";
+      if (/nao sei|talvez/.test(t)) return "Ainda não sei";
+    }
+    if (passo.campo === "controle") {
+      if (/planilha|excel|google/.test(t)) return "Planilha";
+      if (/caderno|whatsapp|papel|anot/.test(t)) return "Caderno / WhatsApp";
+      if (/sistema|software|programa|aplicativo/.test(t)) return "Outro sistema";
+      if (/nada|nenhum|nao controlo/.test(t)) return "Nada ainda";
+    }
+    if (passo.campo === "assinatura" || passo.campo === "estoque") {
+      if (/entender|explica|como funciona/.test(t)) return "Quero entender";
+      if (/ja tenho|mensalista/.test(t) && passo.campo === "assinatura") return "Já tenho mensalistas";
+      if (/^(sim|quero|preciso|claro)/.test(t)) return passo.campo === "assinatura" ? "Sim, quero" : "Sim, preciso";
+      if (/^(nao|nunca)/.test(t)) return "Não preciso";
+    }
+    if (passo.campo === "equipe") {
+      if (/so eu|sozinho|1 box|um box/.test(t)) return "Só eu, 1 box";
+      if (numero) { var m = +numero[0]; return m <= 1 ? "Só eu, 1 box" : m <= 4 ? "2 a 4 pessoas" : "5 ou mais / vários boxes"; }
+      if (texto.trim().length >= 3) return texto.trim();
+    }
+    return null;
+  }
+  function encaminhamento(estado, prefixo) {
+    estado.etapa = "encaminhamento";
+    return saida((prefixo ? prefixo + "\n\n" : "") + resumoDescoberta(estado.dados) +
+      "\n\nComo você quer seguir? Eu preparo tudo e você confirma — nada é enviado sem você confirmar.",
+      ["Enviar por e-mail", "Enviar no WhatsApp", "Ver o sistema", "Corrigir respostas", "Cancelar"]);
+  }
+  function abertura(estado, prefixo) {
+    estado.etapa = "abertura";
+    return saida((prefixo ? prefixo + "\n\n" : "") +
+      "Olá! Sou o ALDO, assistente do LavaGestão — funciono por regras, sem IA externa. " +
+      "O que você busca? Posso descobrir o plano ideal para o seu lava-jato com algumas perguntas rápidas, " +
+      "explicar os módulos, falar de preço (sob consulta) ou te passar para o Allan. " +
+      "Também obedeço comandos: “abrir planos”, “voltar ao topo”, “preferências de cookies”, “tela cheia”.",
+      ["Descobrir meu plano", "Conhecer os módulos", "Quanto custa?", "Falar com o Allan"]);
+  }
+  function recusaContraTermos(t) {
+    if (/sem (ele|o cliente|a pessoa) saber|dados de outro|outro lava|invadir|burlar|hackear|senha de/.test(t))
+      return "Isso eu não faço: os Termos proíbem burlar limites e acessar dado de quem não autorizou, e a privacidade dos seus clientes é responsabilidade de quem cadastra. O caminho certo é usar os dados do seu próprio lava-jato, com base legal para tratar os dados dos seus clientes. Posso te mostrar como o sistema organiza isso.";
+    if (/envia(r)? (sem|direto|sozinho)|sem confirmacao|sem perguntar/.test(t))
+      return "Não envio nada sem a sua confirmação — nem e-mail, nem WhatsApp. Eu preparo a mensagem pronta, mostro o resumo exato e você confirma no seu aplicativo. É assim que os Termos e a Política de privacidade descrevem o contato.";
+    if (/desconto|gratis para sempre|preco fechado|garante|garantia de/.test(t) && /promete|garante|fecha|trava/.test(t))
+      return "Não posso prometer isso: o preço é sob consulta, informado pelo Allan antes de qualquer contratação, e os Termos não garantem desconto nem gratuidade permanente. O que eu posso fazer é montar o resumo da sua operação e encaminhar para ele te passar o valor total, sem surpresa.";
+    if (/nota fiscal|nfe|nfse/.test(t) && /emite|emitir|gera/.test(t))
+      return "Sendo direto, como está nos Termos: o LavaGestão não emite nota fiscal nesta versão, em nenhum plano. Ele organiza operação e financeiro; a emissão continua no seu emissor ou contador. Não vou simular que emite.";
+    if (/apagar tudo|excluir tudo|limpar (os )?dados/.test(t))
+      return "Apagar dados é ação sensível e irreversível sem backup — por aqui, na página de apresentação, eu não apago nada. Dentro do sistema, em Configurações, há exportação de backup e a limpeza pede confirmação digitada. Antes de qualquer limpeza, exporte o backup. Quer que eu abra o sistema?";
+    return null;
+  }
+  function comandoPagina(estado, texto) {
+    var t = normalizar(texto);
+    if (/voltar ao topo|ir (para )?o topo|inicio da pagina/.test(t))
+      return saida("Voltando ao topo da página.", chipsAtuais(estado), { tipo: "topo" });
+    if (/tela cheia|expandir/.test(t))
+      return saida("Abrindo o chat em tela cheia. Esc volta ao tamanho normal.", chipsAtuais(estado), { tipo: "tela_cheia" });
+    if (/minimizar|fechar (o )?(chat|assistente)/.test(t))
+      return saida("Minimizando. A conversa fica guardada aqui quando você voltar.", [], { tipo: "minimizar" });
+    if (/preferencias de cookies|mudar.*cookies|aceitar cookies|recusar cookies/.test(t))
+      return saida("Abrindo as preferências de cookies. Recusar não limita função nenhuma e nenhuma medição é carregada nesta versão.", chipsAtuais(estado), { tipo: "cookies" });
+    if (/abrir (o )?menu|fechar (o )?menu/.test(t))
+      return saida("Mexendo no menu de navegação para você ver.", chipsAtuais(estado), { tipo: "menu" });
+    if (/\btema\b|modo escuro|modo claro/.test(t))
+      return saida("Esta página não tem alternância de tema — ela já nasce no visual grafite/verde da marca. Não vou fingir que troquei. Posso abrir alguma seção ou seguir com a descoberta do plano.", chipsAtuais(estado));
+    if (/imprimir/.test(t))
+      return saida("Abrindo a impressão do navegador. Se o aparelho não tiver impressora, dá para salvar em PDF na mesma janela.", chipsAtuais(estado), { tipo: "imprimir" });
+    if (/preencher (o )?formulario|preenche (o )?formulario/.test(t)) {
+      estado.email = estado.email || {};
+      return iniciarEmail(estado, "formulario");
+    }
+    var m = t.match(/^(abrir|abre|ir para|vai para|mostrar|mostra|ver a secao|ver secao)\s+(.+)$/);
+    if (m) {
+      for (var i = 0; i < SECOES.length; i++) {
+        if (SECOES[i][0].some(function (c) { return m[2].indexOf(c) !== -1; })) {
+          return saida("Abrindo a seção " + SECOES[i][2] + " para você ver. O chat continua aqui.",
+            chipsAtuais(estado), { tipo: "secao", id: SECOES[i][1] });
+        }
+      }
+      return saida("Não achei essa seção. As que existem: Telas, Problemas, Módulos, Como funciona, Importação, Descubra, Planos, FAQ e Contato. Diga “abrir planos”, por exemplo.", chipsAtuais(estado));
+    }
+    return null;
+  }
+  function chipsAtuais(estado) {
+    if (estado.etapa === "descoberta") return chipsPasso(PASSOS[estado.indice], estado.indice);
+    if (estado.etapa === "encaminhamento") return ["Enviar por e-mail", "Enviar no WhatsApp", "Ver o sistema", "Corrigir respostas", "Cancelar"];
+    if (estado.etapa && estado.etapa.indexOf("email") === 0) return chipsEmail(estado);
+    return ["Descobrir meu plano", "Conhecer os módulos", "Quanto custa?", "Falar com o Allan"];
+  }
+  function chipsEmail(estado) {
+    if (estado.etapa === "email_assunto") return ["Plano e valor", "Implantação", "Dúvida sobre módulo", "Outro assunto", "Cancelar"];
+    if (estado.etapa === "email_texto") return ["Usar o resumo da conversa", "Cancelar"];
+    if (estado.etapa === "email_aceite") return ["Aceito a privacidade", "Ver privacidade", "Não aceito", "Cancelar"];
+    if (estado.etapa === "email_confirmar") return ["Confirmar e abrir meu e-mail", "Preencher o formulário da página", "Corrigir", "Cancelar"];
+    return ["Cancelar"];
+  }
+  function iniciarEmail(estado, destino) {
+    estado.etapa = "email_nome"; estado.email = { destino: destino || "email" };
+    return saida("Vamos montar o e-mail para o Allan passo a passo — só o necessário, e nada é enviado sem você confirmar no seu aplicativo.\n\nQual o seu nome?", ["Cancelar"]);
+  }
+  function resumoEmail(estado) {
+    var e = estado.email;
+    return "Resumo exato do que será preparado:\n• Para: Allan (" + EMAIL + ")\n• Seu nome: " + e.nome +
+      "\n• E-mail de retorno: " + e.retorno + "\n• Assunto: " + e.assunto + "\n• Texto: " + e.texto +
+      "\n\nAo confirmar, abro o seu aplicativo de e-mail com tudo pronto — quem envia é você. " +
+      "Ou preencho o formulário desta página campo a campo para você conferir e enviar.";
+  }
+  function processarEmail(estado, texto) {
+    var t = normalizar(texto), e = estado.email;
+    if (estado.etapa === "email_nome") {
+      if (texto.trim().length < 2) return saida("Escreva seu nome para eu montar a mensagem.", ["Cancelar"]);
+      e.nome = texto.trim(); estado.etapa = "email_retorno";
+      return saida("Prazer, " + e.nome + ". Qual o seu e-mail de retorno? (Só para o Allan responder; nada de lista de spam.)", ["Cancelar"]);
+    }
+    if (estado.etapa === "email_retorno") {
+      var email = texto.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+        return saida("Esse e-mail parece incompleto. Confira e escreva de novo, ex.: nome@empresa.com.br.", ["Cancelar"]);
+      e.retorno = email; estado.etapa = "email_assunto";
+      return saida("Qual o assunto?", chipsEmail(estado));
+    }
+    if (estado.etapa === "email_assunto") {
+      e.assunto = "LavaGestão — " + texto.trim(); estado.etapa = "email_texto";
+      var sugestao = Object.keys(estado.dados).length ? textoEncaminhamento(estado.dados)
+        : "Olá, Allan! Quero conhecer o LavaGestão para o meu lava-jato.";
+      e.sugestao = sugestao;
+      return saida("Qual a mensagem? Você pode tocar em “Usar o resumo da conversa” ou escrever/editá-la com suas palavras:\n\n" + sugestao, chipsEmail(estado));
+    }
+    if (estado.etapa === "email_texto") {
+      e.texto = t.indexOf("usar o resumo") !== -1 ? e.sugestao : texto.trim();
+      if (!e.texto) return saida("Escreva a mensagem ou toque em “Usar o resumo da conversa”.", chipsEmail(estado));
+      estado.etapa = "email_aceite";
+      return saida("Antes de preparar: seus dados (nome, e-mail e mensagem) vão só para o Allan responder este contato, conforme a Política de privacidade. Você aceita?", chipsEmail(estado));
+    }
+    if (estado.etapa === "email_aceite") {
+      if (/ver privacidade/.test(t)) return saida(LEGAL.privacidade, chipsEmail(estado), { tipo: "link", url: "privacidade.html", rotulo: "Política de privacidade" });
+      if (/nao aceito|recuso/.test(t)) {
+        estado.etapa = "abertura";
+        return saida("Tudo bem — sem aceite eu não preparo o envio e nada foi coletado nem enviado. Você pode falar direto no WhatsApp do Allan ou só navegar pela página.", chipsAtuais(estado));
+      }
+      if (!/aceito|sim|concordo/.test(t)) return saida("Preciso do seu aceite para preparar a mensagem. Toque em “Aceito a privacidade” ou “Não aceito”.", chipsEmail(estado));
+      e.aceite = true; estado.etapa = "email_confirmar";
+      return saida(resumoEmail(estado), chipsEmail(estado));
+    }
+    if (estado.etapa === "email_confirmar") {
+      if (/corrigir/.test(t)) { estado.etapa = "email_nome"; return saida("Sem problema, vamos corrigir sem perder o resto. Qual o seu nome? (Atual: " + e.nome + ")", ["Cancelar"]); }
+      if (/formulario/.test(t)) {
+        estado.etapa = "abertura";
+        return saida("Preenchendo o formulário da página campo a campo, na sua frente. O aceite de privacidade fica para você marcar e o envio é seu, ao confirmar no formulário.",
+          chipsAtuais(estado), { tipo: "preencher_contato", dados: { nome: e.nome, email: e.retorno, mensagem: e.texto } });
+      }
+      if (/confirmar|abrir meu e ?mail|pode/.test(t)) {
+        var corpo = "Olá, Allan! Sou " + e.nome + " (" + e.retorno + ").\n\n" + e.texto +
+          "\n\n— Preparado pelo ALDO no site do LavaGestão, com aceite da Política de privacidade registrado nesta conversa.";
+        estado.etapa = "abertura";
+        return saida("Pronto: abri o seu aplicativo de e-mail com a mensagem preparada. Confira e envie por lá — este site não envia nada sozinho. Se não abrir, escreva para " + EMAIL + ".",
+          chipsAtuais(estado),
+          { tipo: "link", url: "mailto:" + EMAIL + "?subject=" + encodeURIComponent(e.assunto) + "&body=" + encodeURIComponent(corpo), rotulo: "Abrir meu e-mail" });
+      }
+      return saida(resumoEmail(estado), chipsEmail(estado));
+    }
+    return null;
+  }
+  function processar(estado, textoOriginal) {
+    var texto = String(textoOriginal || "").trim();
+    var t = normalizar(texto);
+    estado.historico.push(texto);
+    if (["para", "parar", "cancela", "cancelar", "stop", "chega"].indexOf(t) !== -1) {
+      var estava = estado.etapa !== "abertura";
+      estado.etapa = "abertura"; estado.corrigindo = null;
+      return abertura(estado, estava
+        ? "Parei e cancelei o passo atual. Nada foi enviado nem alterado; o que você já me contou fica guardado nesta conversa."
+        : "Parei. Não havia fluxo em andamento e nada foi alterado.");
+    }
+    function retomar(saidaObj) {
+      /* Fora do roteiro no meio da descoberta: responde e retoma o fio. */
+      if (estado.etapa === "descoberta" && !saidaObj.acao) {
+        var passo = PASSOS[estado.indice];
+        saidaObj.texto += "\n\nVoltando ao nosso fio: " + passo.pergunta;
+        saidaObj.chips = chipsPasso(passo, estado.indice);
+      }
+      return saidaObj;
+    }
+    var recusa = recusaContraTermos(t);
+    if (recusa) return retomar(saida(recusa, chipsAtuais(estado)));
+    if (/\btermos( de uso)?\b/.test(t) && !/aceito/.test(t))
+      return retomar(saida(LEGAL.termos, ["Abrir termos de uso", "Descobrir meu plano", "Falar com o Allan"]));
+    if (t === "abrir termos de uso") return saida("Abrindo os Termos de uso.", chipsAtuais(estado), { tipo: "link", url: "termos.html", rotulo: "Termos de uso" });
+    if (/\bprivacidade\b/.test(t) && estado.etapa !== "email_aceite")
+      return retomar(saida(LEGAL.privacidade, ["Abrir privacidade", "Descobrir meu plano", "Falar com o Allan"]));
+    if (t === "abrir privacidade") return saida("Abrindo a Política de privacidade.", chipsAtuais(estado), { tipo: "link", url: "privacidade.html", rotulo: "Privacidade" });
+    if (/\bcookies\b/.test(t) && !/preferencias|mudar|aceitar|recusar/.test(t))
+      return retomar(saida(LEGAL.cookies, ["Preferências de cookies", "Abrir política de cookies", "Descobrir meu plano"]));
+    if (t === "abrir politica de cookies") return saida("Abrindo a Política de cookies.", chipsAtuais(estado), { tipo: "link", url: "cookies.html", rotulo: "Cookies" });
+
+    var comando = comandoPagina(estado, texto);
+    if (comando) return comando;
+
+    if (estado.etapa && estado.etapa.indexOf("email") === 0) return processarEmail(estado, texto);
+
+    if (estado.etapa === "descoberta") {
+      var indice = estado.indice, passo = PASSOS[indice];
+      if (t === "voltar") {
+        if (indice === 0) return perguntaPasso(estado, 0, "Já estamos na primeira pergunta.");
+        return perguntaPasso(estado, indice - 1, "Voltando, sem perder o que já foi respondido.");
+      }
+      var valor = interpretarPasso(passo, texto);
+      if (!valor) {
+        var faq = responder(texto);
+        var fora = faq.indexOf("não sei responder") === -1;
+        return saida((fora ? faq + "\n\nVoltando ao nosso fio: " : "Não entendi essa resposta. ") + passo.pergunta,
+          chipsPasso(passo, indice));
+      }
+      if (valor === "Prefiro escrever")
+        return saida("Claro: escreva quantos boxes e quantas pessoas, do seu jeito.", ["Cancelar"]);
+      estado.dados[passo.campo] = valor;
+      var nota = passo.nota(valor);
+      if (estado.corrigindo) { estado.corrigindo = null; return encaminhamento(estado, "Corrigido: " + passo.rotulo + " = " + valor + ". " + nota); }
+      if (indice + 1 < PASSOS.length) return perguntaPasso(estado, indice + 1, nota);
+      return encaminhamento(estado, nota);
+    }
+
+    if (estado.etapa === "encaminhamento") {
+      if (/e ?mail/.test(t)) return iniciarEmail(estado, "email");
+      if (/whatsapp/.test(t)) {
+        return saida("Preparei o resumo para o WhatsApp do Allan. Ao abrir, a conversa vem com o texto pronto — quem envia é você, nada sai automaticamente.",
+          chipsAtuais(estado),
+          { tipo: "link", url: WHATSAPP + "?text=" + encodeURIComponent(textoEncaminhamento(estado.dados)), rotulo: "Abrir WhatsApp com resumo" });
+      }
+      if (/ver o sistema|testar/.test(t))
+        return saida("Abrindo o sistema em homologação, com dados de demonstração. Depois volte aqui que o resumo continua guardado.",
+          chipsAtuais(estado), { tipo: "link", url: "https://lavagestao.vercel.app/", rotulo: "Abrir o sistema" });
+      if (/corrigir/.test(t)) {
+        estado.etapa = "corrigir";
+        return saida("O que você quer corrigir? O resto continua igual. (Escreva Cancelar para voltar ao resumo.)",
+          PASSOS.map(function (p) { return "Corrigir " + p.rotulo.toLowerCase(); }));
+      }
+      return encaminhamento(estado, "Não entendi — seguimos no resumo.");
+    }
+    if (estado.etapa === "corrigir") {
+      for (var j = 0; j < PASSOS.length; j++) {
+        if (t.indexOf(normalizar(PASSOS[j].rotulo)) !== -1) {
+          estado.corrigindo = PASSOS[j].campo;
+          return perguntaPasso(estado, j, "Corrigindo " + PASSOS[j].rotulo.toLowerCase() + " (atual: " + (estado.dados[PASSOS[j].campo] || "—") + ").");
+        }
+      }
+      estado.etapa = "encaminhamento";
+      return encaminhamento(estado, "Não achei esse campo.");
+    }
+
+    /* Abertura / conversa livre */
+    if (/descobrir meu plano|qual plano|plano ideal|comecar|quero conhecer|serve para mim/.test(t)) {
+      if (Object.keys(estado.dados).length === PASSOS.length) return encaminhamento(estado, "Você já respondeu tudo — aqui está o resumo guardado.");
+      var primeiro = PASSOS.findIndex(function (p) { return !estado.dados[p.campo]; });
+      return perguntaPasso(estado, Math.max(primeiro, 0),
+        "Perfeito. Vou te fazer " + PASSOS.length + " perguntas rápidas, uma por vez, e no fim resumo e recomendo o plano. Pode responder tocando ou escrevendo.");
+    }
+    if (/falar com o allan|contato|suporte/.test(t)) {
+      return saida("Você pode falar direto com o Allan: WhatsApp (21) 97486-7618 ou e-mail " + EMAIL +
+        ". Se quiser, eu monto a mensagem com você, passo a passo, e você confirma antes de enviar.",
+        ["Montar e-mail guiado", "Abrir WhatsApp", "Descobrir meu plano"]);
+    }
+    if (/montar e ?mail guiado/.test(t)) return iniciarEmail(estado, "email");
+    if (t === "abrir whatsapp")
+      return saida("Abrindo o WhatsApp do Allan. A mensagem vai pronta, mas quem envia é você.", chipsAtuais(estado),
+        { tipo: "link", url: WHATSAPP + "?text=" + encodeURIComponent("Olá, Allan! Quero conhecer o LavaGestão."), rotulo: "Abrir WhatsApp" });
+    if (/conhecer os modulos|quais sao os modulos/.test(t))
+      return saida(responder("quais são os módulos") + "\n\nQuer que eu descubra o plano ideal para a sua operação?",
+        ["Descobrir meu plano", "Abrir módulos", "Quanto custa?"]);
+    if (t === "abrir modulos") return saida("Abrindo a seção Módulos.", chipsAtuais(estado), { tipo: "secao", id: "modulos" });
+    var resposta = responder(texto);
+    if (resposta.indexOf("não sei responder") !== -1)
+      return saida(resposta + "\n\nSe preferir, eu te conduzo: descubro seu plano com perguntas rápidas ou monto a mensagem para o Allan.",
+        ["Descobrir meu plano", "Montar e-mail guiado", "Falar com o Allan"]);
+    return saida(resposta, ["Descobrir meu plano", "Conhecer os módulos", "Falar com o Allan"]);
+  }
+  var ALDO = { novoEstado: novoEstado, processar: processar, abertura: abertura,
+               planoRecomendado: planoRecomendado, resumoDescoberta: resumoDescoberta,
+               textoEncaminhamento: textoEncaminhamento, PASSOS: PASSOS };
+  if (typeof module !== "undefined" && module.exports) { module.exports = ALDO; return; }
+  if (typeof document === "undefined") return;
+
+  /* ---------------- Interface (chat flutuante, acima do WhatsApp) ---------------- */
   var botao = document.createElement("button");
   botao.type = "button";
   botao.className = "assistente-botao";
@@ -292,21 +702,17 @@
     '<div class="assistente-cabecalho">' +
     '<img src="assets/aldo-112.webp" alt="ALDO, assistente do Allan" width="42" height="42" style="width:42px;height:42px;border-radius:50%;object-fit:cover;flex:0 0 42px">' +
     "<div><h2>ALDO, assistente do LavaGestão</h2>" +
-    "<p>Respostas automáticas por regras, sem IA externa</p></div>" +
+    "<p>Consultivo por regras, sem IA externa</p></div>" +
+    '<button type="button" class="assistente-parar" data-assist="parar" hidden>PARAR</button>' +
     '<button type="button" class="assistente-icone-botao" data-assist="expandir" aria-label="Abrir assistente em tela cheia" aria-pressed="false" title="Tela cheia">⛶</button>' +
     '<button type="button" class="assistente-icone-botao" data-assist="minimizar" aria-label="Minimizar o assistente">−</button>' +
     '<button type="button" class="assistente-icone-botao" data-assist="fechar" aria-label="Fechar o assistente">×</button>' +
     "</div>" +
     '<div class="assistente-mensagens" id="assistente-mensagens" aria-live="polite"></div>' +
-    '<div class="assistente-sugestoes" aria-label="Perguntas sugeridas">' +
-    "<button type=\"button\">Quanto custa?</button>" +
-    "<button type=\"button\">Quais são os módulos?</button>" +
-    "<button type=\"button\">Plano de assinatura é do lava-jato?</button>" +
-    "<button type=\"button\">Como começo?</button>" +
-    "</div>" +
+    '<div class="assistente-sugestoes" id="assistente-chips" aria-label="Opções do passo atual"></div>' +
     '<form class="assistente-form" id="assistente-form">' +
-    '<label class="sr-apenas" for="assistente-entrada">Digite sua dúvida sobre o LavaGestão</label>' +
-    '<input type="text" id="assistente-entrada" autocomplete="off" maxlength="300" placeholder="Digite sua dúvida…">' +
+    '<label class="sr-apenas" for="assistente-entrada">Digite sua resposta ou comando para o ALDO</label>' +
+    '<input type="text" id="assistente-entrada" autocomplete="off" maxlength="600" placeholder="Responda ou peça: abrir planos…">' +
     '<button type="submit" class="btn btn-primario assistente-enviar">Enviar</button>' +
     "</form>";
 
@@ -314,44 +720,115 @@
   document.body.appendChild(painel);
 
   var mensagens = painel.querySelector("#assistente-mensagens");
+  var chipsBox = painel.querySelector("#assistente-chips");
   var entrada = painel.querySelector("#assistente-entrada");
-  var saudou = false;
+  var pararBtn = painel.querySelector('[data-assist="parar"]');
+  var estado = ALDO.novoEstado();
+  var saudou = false, timers = [];
 
   function adicionarMensagem(texto, quem) {
     var bolha = document.createElement("div");
     bolha.className = "assistente-msg " + quem;
+    bolha.style.whiteSpace = "pre-line";
     bolha.textContent = texto;
     mensagens.appendChild(bolha);
     mensagens.scrollTop = mensagens.scrollHeight;
     return bolha;
   }
-
-  function responderComDigitando(pergunta) {
+  function renderChips(chips) {
+    chipsBox.innerHTML = "";
+    (chips || []).slice(0, 6).forEach(function (texto) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = texto;
+      b.addEventListener("click", function () { enviar(texto); });
+      chipsBox.appendChild(b);
+    });
+    pararBtn.hidden = !(estado.etapa && estado.etapa !== "abertura");
+  }
+  function destacar(el) {
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.add("assistente-destaque");
+    setTimeout(function () { el.classList.remove("assistente-destaque"); }, 2400);
+  }
+  function executarAcao(acao) {
+    if (!acao) return;
+    if (acao.tipo === "link") {
+      var a = document.createElement("a");
+      a.href = acao.url; a.textContent = acao.rotulo || "Abrir";
+      a.className = "btn btn-primario assistente-acao-link";
+      if (/^https?:/.test(acao.url)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+      var bolha = document.createElement("div");
+      bolha.className = "assistente-msg bot";
+      bolha.appendChild(a);
+      mensagens.appendChild(bolha);
+      mensagens.scrollTop = mensagens.scrollHeight;
+      a.focus();
+      return;
+    }
+    if (acao.tipo === "secao") { fechar(); destacar(document.getElementById(acao.id)); return; }
+    if (acao.tipo === "topo") { fechar(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    if (acao.tipo === "tela_cheia") { alternarTelaCheia(true); return; }
+    if (acao.tipo === "minimizar") { fechar(); return; }
+    if (acao.tipo === "cookies") {
+      fechar();
+      var pref = document.querySelector("[data-abrir-preferencias-cookies]");
+      if (pref) pref.click();
+      return;
+    }
+    if (acao.tipo === "menu") {
+      fechar();
+      var menu = document.querySelector(".menu-mobile-caixa");
+      if (menu) { menu.open = !menu.open; destacar(menu); }
+      return;
+    }
+    if (acao.tipo === "imprimir") { window.print(); return; }
+    if (acao.tipo === "preencher_contato") {
+      fechar();
+      var campos = [["contato-nome", acao.dados.nome], ["contato-email", acao.dados.email],
+                    ["contato-mensagem", acao.dados.mensagem]];
+      var secao = document.getElementById("contato");
+      if (secao) secao.scrollIntoView({ behavior: "smooth" });
+      campos.forEach(function (par, i) {
+        timers.push(setTimeout(function () {
+          var campo = document.getElementById(par[0]);
+          if (!campo) return;
+          campo.focus(); campo.value = par[1] || "";
+          campo.dispatchEvent(new Event("input", { bubbles: true }));
+          destacar(campo);
+        }, 500 * (i + 1)));
+      });
+      /* Aceite de privacidade NÃO é marcado pelo ALDO: quem aceita é a pessoa. */
+      return;
+    }
+  }
+  function mostrar(saidaObj) {
+    adicionarMensagem(saidaObj.texto, "bot");
+    renderChips(saidaObj.chips);
+    executarAcao(saidaObj.acao);
+  }
+  function enviar(texto) {
+    texto = String(texto || "").trim();
+    if (!texto) return;
+    adicionarMensagem(texto, "usuario");
     var digitando = document.createElement("div");
     digitando.className = "assistente-msg bot assistente-digitando";
-    digitando.setAttribute("aria-label", "Assistente digitando");
+    digitando.setAttribute("aria-label", "ALDO digitando");
     digitando.innerHTML = "<i></i><i></i><i></i>";
     mensagens.appendChild(digitando);
     mensagens.scrollTop = mensagens.scrollHeight;
-    window.setTimeout(function () {
+    timers.push(setTimeout(function () {
       digitando.remove();
-      adicionarMensagem(responder(pergunta), "bot");
-    }, 650);
+      mostrar(ALDO.processar(estado, texto));
+    }, 450));
   }
-
   function abrir() {
     painel.hidden = false;
     botao.setAttribute("aria-expanded", "true");
-    if (!saudou) {
-      saudou = true;
-      adicionarMensagem(
-        "Olá! Sou o ALDO, assistente do LavaGestão — funciono por regras, sem IA externa. Respondo dúvidas sobre módulos, planos, preço, implantação e como usar o sistema. Se eu não souber, te passo o contato do Allan.",
-        "bot"
-      );
-    }
+    if (!saudou) { saudou = true; mostrar(ALDO.abertura(estado)); }
     entrada.focus();
   }
-
   function sairTelaCheia() {
     painel.classList.remove("tela-cheia");
     var btn = painel.querySelector('[data-assist="expandir"]');
@@ -359,8 +836,8 @@
       btn.setAttribute("aria-label", "Abrir assistente em tela cheia"); btn.textContent = "⛶"; }
     if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
   }
-  function alternarTelaCheia() {
-    if (painel.classList.contains("tela-cheia")) { sairTelaCheia(); return; }
+  function alternarTelaCheia(forcar) {
+    if (painel.classList.contains("tela-cheia") && !forcar) { sairTelaCheia(); return; }
     painel.classList.add("tela-cheia");
     var btn = painel.querySelector('[data-assist="expandir"]');
     if (btn) { btn.setAttribute("aria-pressed", "true");
@@ -377,33 +854,28 @@
     botao.setAttribute("aria-expanded", "false");
     botao.focus();
   }
-
   botao.addEventListener("click", function () {
     if (painel.hidden) abrir(); else fechar();
   });
-
   painel.addEventListener("click", function (evento) {
     var acao = evento.target.closest("[data-assist]");
-    if (acao && acao.getAttribute("data-assist") === "expandir") { alternarTelaCheia(); return; }
-    if (acao) { fechar(); return; }
-    var sugestao = evento.target.closest(".assistente-sugestoes button");
-    if (sugestao) {
-      adicionarMensagem(sugestao.textContent, "usuario");
-      responderComDigitando(sugestao.textContent);
-    }
+    if (!acao) return;
+    var tipo = acao.getAttribute("data-assist");
+    if (tipo === "expandir") alternarTelaCheia(false);
+    else if (tipo === "parar") enviar("parar");
+    else fechar();
   });
-
   painel.querySelector("#assistente-form").addEventListener("submit", function (evento) {
     evento.preventDefault();
-    var pergunta = entrada.value.trim();
-    if (!pergunta) return;
+    var texto = entrada.value.trim();
+    if (!texto) return;
     entrada.value = "";
-    adicionarMensagem(pergunta, "usuario");
-    responderComDigitando(pergunta);
+    enviar(texto);
   });
-
   document.addEventListener("keydown", function (evento) {
-    if (evento.key === "Escape" && painel.classList.contains("tela-cheia")) sairTelaCheia();
-    else if (evento.key === "Escape" && !painel.hidden) fechar();
+    if (evento.key !== "Escape" || painel.hidden) return;
+    if (estado.etapa && estado.etapa !== "abertura") enviar("parar");
+    else if (painel.classList.contains("tela-cheia")) sairTelaCheia();
+    else fechar();
   });
 })();

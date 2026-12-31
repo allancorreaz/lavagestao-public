@@ -509,3 +509,17 @@ main{flex:1;width:100%;padding-top:var(--header-h)}
 @media (prefers-reduced-motion:reduce){.assistente-digitando i{animation:none}}
 .legal-botao-link{background:none;border:none;color:var(--verde);font:inherit;cursor:pointer;
   padding:6px 2px;min-height:44px;text-decoration:underline}
+
+/* ALDO consultivo: PARAR, ação de encaminhamento e destaque na página */
+.assistente-parar{min-height:44px;padding:8px 14px;border-radius:999px;cursor:pointer;
+  background:#b3261e;color:#fff;border:1px solid #ff8a80;font:inherit;font-weight:700}
+.assistente-acao-link{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;
+  border-radius:999px;text-decoration:none;font-weight:700}
+.assistente-destaque{outline:3px solid var(--verde);outline-offset:3px;
+  transition:outline-color .3s}
+@media(max-width:560px){
+  .assistente-cabecalho{gap:8px;padding:10px 12px}
+  .assistente-cabecalho h2{font-size:.92rem;line-height:1.2}
+  .assistente-cabecalho p{display:none}
+  .assistente-parar{padding:8px 10px}
+}
