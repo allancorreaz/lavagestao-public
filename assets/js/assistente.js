@@ -123,11 +123,7 @@
   botao.setAttribute("aria-label", "Abrir assistente do LavaGestão");
   botao.setAttribute("aria-expanded", "false");
   botao.setAttribute("aria-controls", "assistente-painel");
-  botao.innerHTML =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    '<path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/>' +
-    '<circle cx="8.5" cy="12" r=".8" fill="currentColor"/><circle cx="12.5" cy="12" r=".8" fill="currentColor"/><circle cx="16.5" cy="12" r=".8" fill="currentColor"/></svg>' +
-    '<span class="assistente-rotulo">Assistente</span>';
+  botao.innerHTML = '<img src="assets/assistant-avatar.webp" alt="" width="56" height="56" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">';
 
   var painel = document.createElement("section");
   painel.className = "assistente-painel";
