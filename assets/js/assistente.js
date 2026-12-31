@@ -276,20 +276,22 @@
   var botao = document.createElement("button");
   botao.type = "button";
   botao.className = "assistente-botao";
-  botao.setAttribute("aria-label", "Abrir assistente do LavaGestão");
+  botao.setAttribute("aria-label", "Abrir ALDO, assistente do LavaGestão");
+  botao.title = "ALDO, assistente do LavaGestão";
   botao.setAttribute("aria-expanded", "false");
   botao.setAttribute("aria-controls", "assistente-painel");
-  botao.innerHTML = '<img src="assets/assistant-avatar.webp" alt="" width="56" height="56" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">';
+  botao.innerHTML = '<img src="assets/aldo-112.webp" srcset="assets/aldo-112.webp 112w, assets/aldo-224.webp 224w" sizes="56px" alt="ALDO, assistente do Allan" width="56" height="56" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">';
 
   var painel = document.createElement("section");
   painel.className = "assistente-painel";
   painel.id = "assistente-painel";
   painel.hidden = true;
   painel.setAttribute("role", "dialog");
-  painel.setAttribute("aria-label", "Assistente do LavaGestão");
+  painel.setAttribute("aria-label", "ALDO, assistente do LavaGestão");
   painel.innerHTML =
     '<div class="assistente-cabecalho">' +
-    "<div><h2>Assistente LavaGestão</h2>" +
+    '<img src="assets/aldo-112.webp" alt="ALDO, assistente do Allan" width="42" height="42" style="width:42px;height:42px;border-radius:50%;object-fit:cover;flex:0 0 42px">' +
+    "<div><h2>ALDO, assistente do LavaGestão</h2>" +
     "<p>Respostas automáticas por regras, sem IA externa</p></div>" +
     '<button type="button" class="assistente-icone-botao" data-assist="expandir" aria-label="Abrir assistente em tela cheia" aria-pressed="false" title="Tela cheia">⛶</button>' +
     '<button type="button" class="assistente-icone-botao" data-assist="minimizar" aria-label="Minimizar o assistente">−</button>' +
@@ -343,7 +345,7 @@
     if (!saudou) {
       saudou = true;
       adicionarMensagem(
-        "Olá! Sou o assistente do LavaGestão. Respondo dúvidas sobre módulos, planos, preço, implantação e como usar o sistema. Se eu não souber, te passo o contato do Allan.",
+        "Olá! Sou o ALDO, assistente do LavaGestão — funciono por regras, sem IA externa. Respondo dúvidas sobre módulos, planos, preço, implantação e como usar o sistema. Se eu não souber, te passo o contato do Allan.",
         "bot"
       );
     }
