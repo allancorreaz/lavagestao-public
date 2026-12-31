@@ -26,6 +26,14 @@
       "Emitir nota fiscal": []
     };
 
+    /* Recursos novos ainda em homologação: existem no sistema, mas o plano
+       em que entram ainda será confirmado pelo Allan — não prometemos plano. */
+    var EM_HOMOLOGACAO = [
+      "Fila em TV e link do cliente com QR code",
+      "Metas e tempo por lavagem",
+      "Foto antes/depois do veículo"
+    ];
+
     form.addEventListener("submit", function (evento) {
       evento.preventDefault();
       var tipo = form.querySelector('input[name="tipo"]:checked');
@@ -57,11 +65,16 @@
 
       var plano = pontos >= 4 ? "Empresarial" : pontos >= 1 ? "Profissional" : "Essencial";
 
+      var emHomologacao = necessidades.filter(function (item) {
+        return EM_HOMOLOGACAO.indexOf(item) !== -1;
+      });
       var cobertos = necessidades.filter(function (item) {
-        return COBERTURA[item] && COBERTURA[item].indexOf(plano) !== -1;
+        return EM_HOMOLOGACAO.indexOf(item) === -1 &&
+          COBERTURA[item] && COBERTURA[item].indexOf(plano) !== -1;
       });
       var naoCobertos = necessidades.filter(function (item) {
-        return !COBERTURA[item] || COBERTURA[item].indexOf(plano) === -1;
+        return EM_HOMOLOGACAO.indexOf(item) === -1 &&
+          (!COBERTURA[item] || COBERTURA[item].indexOf(plano) === -1);
       });
 
       function lista(itens) {
@@ -78,6 +91,12 @@
 
       if (cobertos.length) {
         html += "<p><strong>O plano " + plano + " cobre:</strong></p>" + lista(cobertos);
+      }
+      if (emHomologacao.length) {
+        html += "<p><strong>Recursos novos, em homologação:</strong></p>" +
+          lista(emHomologacao.map(function (item) {
+            return item + " — já está sendo homologado no sistema; em qual plano entra, o Allan confirma com você.";
+          }));
       }
       if (naoCobertos.length) {
         html += "<p><strong>Não cobre (sendo honesto):</strong></p>" + lista(naoCobertos.map(function (item) {
@@ -97,7 +116,7 @@
         "Quero saber o valor e como funciona a implantação.";
 
       html += '<div class="resultado-acoes">' +
-        '<a class="btn btn-primario" target="_blank" rel="noopener" href="https://wa.me/' +
+        '<a class="btn btn-primario" target="_blank" rel="noopener noreferrer" href="https://wa.me/' +
         WHATSAPP + "?text=" + encodeURIComponent(resumo) + '">Enviar resumo no WhatsApp</a>' +
         '<a class="btn btn-secundario" href="mailto:' + EMAIL +
         "?subject=" + encodeURIComponent("LavaGestão — plano " + plano + " (questionário)") +

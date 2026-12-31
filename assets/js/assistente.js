@@ -19,6 +19,94 @@
 
   var BASE = [
     {
+      chaves: ["modulo dashboard", "modulo de dashboard", "o que e o dashboard", "dashboard faz", "tela inicial do sistema"],
+      resposta: "O Dashboard é a tela inicial do sistema: lavagens e faturamento de hoje, da semana e do mês, caixa do dia, contas vencidas e a vencer, estoque baixo, boxes com contagem regressiva, próximos da fila e as metas semanal/mensal. Você abre e enxerga o dia inteiro de uma vez."
+    },
+    {
+      chaves: ["modulo agenda", "modulo de agenda", "agenda faz", "como funciona a agenda"],
+      resposta: "A Agenda/Fila organiza os horários por data, hora e box, com cliente, veículo, serviço, tempo estimado e status. Dela você inicia a lavagem, transmite a fila para a TV e compartilha o link do cliente."
+    },
+    {
+      chaves: ["modulo ordens", "modulo de ordens", "ordem de servico faz", "como funciona a ordem"],
+      resposta: "Ordens de serviço é o coração da operação: cliente, veículo, serviços, box, responsável, desconto, pagamento, tempo estimado com contagem, foto antes/depois opcional e avaliação. Ao entregar, baixa o estoque, lança no caixa ou gera a conta a receber e calcula a comissão."
+    },
+    {
+      chaves: ["modulo clientes", "modulo de clientes", "clientes faz", "cadastro de cliente"],
+      resposta: "Clientes guarda contato, aniversário, pacote mensal com saldo, fidelidade e histórico de lavagens. Daqui saem os avisos de carro pronto e lembretes de cobrança pelo WhatsApp."
+    },
+    {
+      chaves: ["modulo veiculos", "modulo de veiculos", "veiculos faz", "cadastro de veiculo"],
+      resposta: "Veículos guarda placa, modelo, marca, cor e tipo de cada carro, ligado ao dono. A placa acha o cliente rápido na fila; no link público ela aparece parcial, por privacidade."
+    },
+    {
+      chaves: ["modulo servicos", "modulo de servicos", "servicos e pacotes", "ficha tecnica", "catalogo de servicos"],
+      resposta: "Serviços e pacotes é o catálogo com preço, duração padrão e ficha técnica: quais produtos cada serviço consome. É isso que faz a baixa automática de estoque e o custo por lavagem."
+    },
+    {
+      chaves: ["modulo estoque", "modulo de estoque", "estoque faz", "como funciona o estoque"],
+      resposta: "O Estoque controla saldo, custo, mínimo e fornecedor de cada produto. A baixa é automática pela ficha técnica do serviço, compras dão entrada e o sistema avisa antes de acabar."
+    },
+    {
+      chaves: ["modulo fornecedores", "modulo de fornecedores", "fornecedores e compras", "como funciona compras"],
+      resposta: "Fornecedores e compras: você registra a compra uma vez e ela entra no estoque e gera a conta a pagar automaticamente."
+    },
+    {
+      chaves: ["modulo contas a receber", "modulo de contas a receber", "receber faz", "como funciona o fiado"],
+      resposta: "Contas a receber controla o fiado: quem deve, quanto, vencimento, baixa parcial e lembrete por WhatsApp. Nasce sozinha quando a ordem fecha a prazo."
+    },
+    {
+      chaves: ["modulo contas a pagar", "modulo de contas a pagar", "pagar faz", "despesas do lava"],
+      resposta: "Contas a pagar organiza aluguel, água, luz, produtos e impostos, com recorrência mensal. Compras caem aqui sozinhas e a baixa sai do caixa."
+    },
+    {
+      chaves: ["modulo caixa", "modulo de caixa", "caixa faz", "fechamento do dia"],
+      resposta: "O Caixa registra entradas e saídas por Pix, cartão e dinheiro, com fechamento do dia. Recebimentos e pagamentos entram sozinhos."
+    },
+    {
+      chaves: ["modulo funcionarios", "modulo de funcionarios", "funcionarios e comissoes", "comissao faz"],
+      resposta: "Funcionários e comissões cadastra a equipe e o percentual de cada um; a comissão sai das lavagens entregues, sem planilha paralela."
+    },
+    {
+      chaves: ["modulo relatorios", "modulo de relatorios", "relatorios faz", "dre simples"],
+      resposta: "Relatórios mostra faturamento por período, serviço e funcionário, DRE simples, margem, tempo médio por serviço e exportação em CSV."
+    },
+    {
+      chaves: ["modulo configuracoes", "modulo de configuracoes", "configuracoes faz", "backup do sistema"],
+      resposta: "Configurações guarda empresa, boxes, metas, fila pública, automações ligáveis/desligáveis, perfis de acesso e backup completo exportável."
+    },
+    {
+      chaves: ["todos os modulos", "quais modulos", "lista de modulos", "o que o sistema tem"],
+      resposta: "São 15 módulos que conversam: Dashboard, Agenda/Fila, Ordens, Clientes, Veículos, Serviços, Estoque, Fornecedores/Compras, Receber, Pagar, Caixa, Funcionários/Comissões, Relatórios, Configurações e Ajuda. Pergunte por qualquer um, ex.: “o que faz o módulo de estoque?”."
+    },
+    {
+      chaves: ["plano essencial", "essencial oferece", "essencial tem"],
+      resposta: "Essencial: Dashboard, Agenda/Fila, Ordens, Clientes, Veículos, Serviços, Caixa, Contas a receber, importação CSV e assistente. Não inclui estoque automático, compras, contas a pagar, comissões nem relatórios completos. Preço sob consulta."
+    },
+    {
+      chaves: ["plano profissional", "profissional oferece", "profissional tem"],
+      resposta: "Profissional: tudo do Essencial + estoque com baixa automática, fornecedores/compras, contas a pagar, funcionários/comissões e relatórios completos com DRE. Preço sob consulta."
+    },
+    {
+      chaves: ["plano empresarial", "empresarial oferece", "empresarial tem"],
+      resposta: "Empresarial: tudo do Profissional + boxes/usuários sob medida, relatórios avançados e implantação acompanhada de perto. Preço sob consulta."
+    },
+    {
+      chaves: ["comparar planos", "comparativo", "diferenca entre os planos", "qual plano"],
+      resposta: "Essencial = operação do dia. Profissional = + estoque automático, compras, pagar, comissões e DRE. Empresarial = + sob medida e relatórios avançados. Fila TV, QR do cliente, metas e tempo por lavagem estão em homologação, alocação por plano a confirmar. Nenhum plano emite nota fiscal nesta versão. Veja a tabela comparativa na seção Planos desta página."
+    },
+    {
+      chaves: ["reembolso", "desistir", "desistencia", "cancelar plano", "devolucao"],
+      resposta: "Desistência em até 7 dias corridos (art. 49 do CDC, compra fora do estabelecimento), com devolução integral pelo mesmo meio. Peça ao Allan por e-mail/WhatsApp e exporte seus dados antes. Depois dos 7 dias, vale o combinado, sem multa de fidelidade nesta estrutura. Hoje é homologação: nenhum pagamento é pedido pelo site."
+    },
+    {
+      chaves: ["implantacao", "treinamento", "como comecar", "instalar no lava"],
+      resposta: "Implantação assistida: configuração de empresa, boxes, serviços e preços, importação dos seus dados por CSV e treinamento da equipe. Começa em homologação, sem compromisso."
+    },
+    {
+      chaves: ["sem internet", "offline", "internet cair"],
+      resposta: "Na homologação, o sistema roda com banco local: a operação interna continua no aparelho/servidor do lava-jato mesmo se a internet cair. Link do cliente e WhatsApp precisam de internet."
+    },
+    {
       chaves: ["preco", "custa", "valor", "quanto", "mensalidade", "plano custa"],
       resposta: "Os planos Essencial, Profissional e Empresarial estão com preço sob consulta durante a homologação. O Allan informa o valor total antes de qualquer contratação, sem surpresa depois. Quer que eu te passe o WhatsApp? É o (21) 97486-7618 — ou escreva para " + EMAIL + "."
     },
@@ -27,8 +115,8 @@
       resposta: "São três planos previstos: Essencial (dashboard, agenda/fila, ordens, clientes, veículos, serviços, caixa e contas a receber); Profissional (tudo do Essencial + estoque com baixa automática, fornecedores/compras, contas a pagar, funcionários e comissões e relatórios completos); Empresarial (tudo do Profissional + boxes/usuários sob medida e relatórios avançados com DRE). Na página há um questionário rápido que recomenda o plano para a sua operação e uma tabela comparativa completa."
     },
     {
-      chaves: ["modulo", "funcionalidade", "o que faz", "recursos", "tem o que"],
-      resposta: "O LavaGestão tem 15 módulos: Dashboard, Agenda/Fila, Ordens de serviço, Clientes, Veículos, Serviços e pacotes, Estoque de produtos, Fornecedores e compras, Contas a receber, Contas a pagar, Caixa, Funcionários e comissões, Relatórios, Configurações e backup, e Ajuda/FAQ. Os módulos conversam: a ordem baixa o estoque, o fiado vira conta a receber e a compra entra no estoque gerando a conta a pagar."
+      chaves: ["funcionalidade", "recursos", "tem o que", "o que o sistema faz"],
+      resposta: "O LavaGestão tem 15 módulos: Dashboard, Agenda/Fila, Ordens de serviço, Clientes, Veículos, Serviços e pacotes, Estoque de produtos, Fornecedores e compras, Contas a receber, Contas a pagar, Caixa, Funcionários e comissões, Relatórios, Configurações e backup, e Ajuda/FAQ. Os módulos conversam: a ordem baixa o estoque, o fiado vira conta a receber e a compra entra no estoque gerando a conta a pagar. E há recursos novos em homologação: fila para TV, link do cliente com QR code, metas semanais/mensais e tempo por lavagem com alerta de atraso."
     },
     {
       chaves: ["nota fiscal", "nfe", "nf e", "nfse", "emite nota"],
@@ -51,8 +139,44 @@
       resposta: "No módulo Funcionários e comissões, cada pessoa da equipe tem um percentual por serviço, e a comissão é calculada a partir das ordens que ela executou. Esse módulo está nos planos Profissional e Empresarial."
     },
     {
+      chaves: ["tv", "transmitir", "televisao", "telao", "fila na tv", "painel da fila"],
+      resposta: "Tem fila para TV, recurso novo em homologação: o botão 'Transmitir para TV' abre a fila em tela cheia, pensada para a televisão da recepção ou do pátio, mostrando os carros em espera e em lavagem. O botão de voltar fica sempre visível para sair da transmissão quando quiser."
+    },
+    {
+      chaves: ["qr", "qr code", "link do cliente", "acompanhar", "cliente acompanhar", "posicao na fila", "status do carro"],
+      resposta: "Cada lavagem tem um link público para o cliente acompanhar a posição na fila e o andamento pelo celular, acessível por QR code — é só o cliente apontar a câmera. Assim ele não precisa ligar nem mandar mensagem perguntando se o carro já entrou. Recurso novo, em homologação."
+    },
+    {
+      chaves: ["meta", "metas", "semanal", "mensal", "progresso", "objetivo"],
+      resposta: "Você pode definir uma meta semanal e uma meta mensal de lavagens e acompanhar o progresso no painel: quanto já foi feito no período e quanto falta para bater a meta. Recurso novo, em homologação."
+    },
+    {
+      chaves: ["tempo de lavagem", "tempo por lavagem", "contagem regressiva", "atraso", "atrasado", "cronometro", "demora", "tempo previsto"],
+      resposta: "Cada lavagem tem um tempo previsto, com contagem regressiva mostrada na fila. Se a lavagem passar do tempo, o sistema sinaliza o atraso para a equipe perceber o gargalo e agir antes de o cliente reclamar. Recurso novo, em homologação."
+    },
+    {
+      chaves: ["foto", "antes e depois", "antes depois", "imagem do carro"],
+      resposta: "Sim, como recurso opcional em homologação: fotos da entrada e da entrega ficam ligadas à ordem de serviço, como registro do estado do veículo e para mostrar o resultado ao cliente. Quem não quiser usar, não usa — nada trava por falta de foto."
+    },
+    {
+      chaves: ["reembolso", "desistir", "desistencia", "cancelar", "cancelamento", "devolucao", "7 dias"],
+      resposta: "Hoje o LavaGestão está em homologação, com planos sob consulta — nenhum pagamento é solicitado pelo site. Para uma contratação paga futura, já está nos termos: desistência em até 7 dias corridos em contratação fora do estabelecimento (art. 49 do CDC), pedindo pelo e-mail " + EMAIL + " ou WhatsApp (21) 97486-7618, com devolução dos valores pagos pelo mesmo meio de pagamento. Antes de encerrar, você exporta seus dados (backup e CSV); depois, eles são excluídos, restando só o que a lei obriga a guardar. Depois dos 7 dias, o cancelamento pode ser pedido a qualquer momento, sem multa de fidelidade nesta estrutura prevista."
+    },
+    {
+      chaves: ["assistente executa", "comando", "executar", "parar", "narrar", "narracao"],
+      resposta: "Dentro do sistema, o assistente por regras (sem IA externa) informa com os dados da sua operação e executa comandos mostrando na tela o que está fazendo: destaque pulsante no elemento, narração de cada passo e botão PARAR sempre visível para interromper. Está em homologação. Aqui na página, eu só respondo dúvidas."
+    },
+    {
+      chaves: ["sem internet", "offline", "internet cair"],
+      resposta: "Nesta versão em homologação o sistema é web (Python/Django): a demonstração online precisa de internet; rodando em computador ou servidor local do seu lava-jato, funciona na rede local mesmo se a internet cair. A versão na nuvem com login por empresa é caminho futuro, sem data prometida."
+    },
+    {
+      chaves: ["treinamento", "implantar", "implantacao assistida", "aprender a usar"],
+      resposta: "A implantação hoje é assistida pelo próprio Allan: ele apresenta o sistema, ajuda a importar seus dados por CSV e acompanha os primeiros dias pelo WhatsApp e e-mail. Não há curso gravado nesta versão; as condições são combinadas antes de qualquer contratação."
+    },
+    {
       chaves: ["agenda", "agendar", "fila", "horario"],
-      resposta: "A Agenda/Fila organiza horários marcados e carros que chegam sem agendar, por box e ordem de chegada. Para agendar: abra Agenda/Fila, escolha o dia e o box, selecione cliente, veículo e serviço — na hora do atendimento, a agenda vira ordem de serviço."
+      resposta: "A Agenda/Fila organiza horários marcados e carros que chegam sem agendar, por box e ordem de chegada. Para agendar: abra Agenda/Fila, escolha o dia e o box, selecione cliente, veículo e serviço — na hora do atendimento, a agenda vira ordem de serviço. A fila também pode ir para a TV da recepção e o cliente acompanha pelo link com QR code."
     },
     {
       chaves: ["ordem", "abrir ordem", "como faco", "como funciona", "passo"],
@@ -113,7 +237,7 @@
       }
     });
     if (melhor) return melhor.resposta;
-    return "Essa eu não sei responder com segurança — sou um assistente simples, com respostas prontas sobre o LavaGestão, e prefiro não inventar. Fale direto com o Allan no WhatsApp (21) 97486-7618 ou pelo e-mail " + EMAIL + " que eles te respondem.";
+    return "Essa eu não sei responder com segurança — sou um assistente simples, com respostas prontas sobre o LavaGestão, e prefiro não inventar. Fale direto com o Allan no WhatsApp (21) 97486-7618 ou pelo e-mail " + EMAIL + " que ele te responde.";
   }
 
   /* ---------------- Interface ---------------- */
@@ -135,6 +259,7 @@
     '<div class="assistente-cabecalho">' +
     "<div><h2>Assistente LavaGestão</h2>" +
     "<p>Respostas automáticas por regras, sem IA externa</p></div>" +
+    '<button type="button" class="assistente-icone-botao" data-assist="expandir" aria-label="Abrir assistente em tela cheia" aria-pressed="false" title="Tela cheia">⛶</button>' +
     '<button type="button" class="assistente-icone-botao" data-assist="minimizar" aria-label="Minimizar o assistente">−</button>' +
     '<button type="button" class="assistente-icone-botao" data-assist="fechar" aria-label="Fechar o assistente">×</button>' +
     "</div>" +
@@ -142,7 +267,7 @@
     '<div class="assistente-sugestoes" aria-label="Perguntas sugeridas">' +
     "<button type=\"button\">Quanto custa?</button>" +
     "<button type=\"button\">Quais são os módulos?</button>" +
-    "<button type=\"button\">Emite nota fiscal?</button>" +
+    "<button type=\"button\">Tem fila para TV?</button>" +
     "<button type=\"button\">Como começo?</button>" +
     "</div>" +
     '<form class="assistente-form" id="assistente-form">' +
@@ -193,7 +318,27 @@
     entrada.focus();
   }
 
+  function sairTelaCheia() {
+    painel.classList.remove("tela-cheia");
+    var btn = painel.querySelector('[data-assist="expandir"]');
+    if (btn) { btn.setAttribute("aria-pressed", "false");
+      btn.setAttribute("aria-label", "Abrir assistente em tela cheia"); btn.textContent = "⛶"; }
+    if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+  }
+  function alternarTelaCheia() {
+    if (painel.classList.contains("tela-cheia")) { sairTelaCheia(); return; }
+    painel.classList.add("tela-cheia");
+    var btn = painel.querySelector('[data-assist="expandir"]');
+    if (btn) { btn.setAttribute("aria-pressed", "true");
+      btn.setAttribute("aria-label", "Voltar ao tamanho normal"); btn.textContent = "🗗"; }
+    if (painel.requestFullscreen) painel.requestFullscreen().catch(function () {});
+    entrada.focus();
+  }
+  document.addEventListener("fullscreenchange", function () {
+    if (!document.fullscreenElement && painel.classList.contains("tela-cheia")) sairTelaCheia();
+  });
   function fechar() {
+    sairTelaCheia();
     painel.hidden = true;
     botao.setAttribute("aria-expanded", "false");
     botao.focus();
@@ -205,6 +350,7 @@
 
   painel.addEventListener("click", function (evento) {
     var acao = evento.target.closest("[data-assist]");
+    if (acao && acao.getAttribute("data-assist") === "expandir") { alternarTelaCheia(); return; }
     if (acao) { fechar(); return; }
     var sugestao = evento.target.closest(".assistente-sugestoes button");
     if (sugestao) {
@@ -223,6 +369,7 @@
   });
 
   document.addEventListener("keydown", function (evento) {
-    if (evento.key === "Escape" && !painel.hidden) fechar();
+    if (evento.key === "Escape" && painel.classList.contains("tela-cheia")) sairTelaCheia();
+    else if (evento.key === "Escape" && !painel.hidden) fechar();
   });
 })();

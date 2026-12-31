@@ -101,15 +101,19 @@
     var interruptorEstatistica = banner.querySelector("#cookies-estatistica");
     var ultimoFoco = null;
 
-    function abrir() {
+    function abrir(moverFoco) {
       var escolha = lerEscolha();
       interruptorEstatistica.checked = !!(escolha && escolha.estatistica);
       painel.hidden = true;
       botaoPersonalizar.setAttribute("aria-expanded", "false");
       ultimoFoco = document.activeElement;
       banner.hidden = false;
-      var primeiro = banner.querySelector('[data-cookies-acao="aceitar"]');
-      if (primeiro) primeiro.focus();
+      /* Na abertura automática não roubamos o foco de quem está lendo a página;
+         só ao reabrir por "Preferências de cookies" o foco vai para o banner. */
+      if (moverFoco) {
+        var primeiro = banner.querySelector('[data-cookies-acao="aceitar"]');
+        if (primeiro) primeiro.focus();
+      }
     }
 
     function fechar() {
@@ -146,7 +150,7 @@
       var gatilho = evento.target.closest("[data-abrir-preferencias-cookies]");
       if (!gatilho) return;
       evento.preventDefault();
-      abrir();
+      abrir(true);
     });
 
     /* Sem escolha registrada nesta versão do texto: mostra o banner. */
