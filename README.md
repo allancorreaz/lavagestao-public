@@ -1,2 +1,138 @@
-# lavagestao-public
-LavaGestão — apresentação pública do sistema de gestão de lava-jato
+# LavaGestão — gestão completa para o seu lava-jato
+
+```text
+╔══════════════════════════════════════════════════════════════╗
+║  LAVAGESTÃO                                                  ║
+║  Agenda, ordens de serviço, estoque e financeiro            ║
+║  do seu lava-jato em um só lugar.                            ║
+║                                                              ║
+║  Status: em desenvolvimento / homologação                    ║
+║  CTRL+3 · contato@ctrl3.com.br · WhatsApp (21) 2941-0844     ║
+╚══════════════════════════════════════════════════════════════╝
+```
+
+- **Conheça o LavaGestão:** https://allancorreaz.github.io/lavagestao-public/
+- **Teste o sistema (demonstração):** https://lavagestao.vercel.app/
+
+![Dashboard do LavaGestão no computador](docs/imagens/dashboard-desktop.png)
+
+![Dashboard do LavaGestão no celular](docs/imagens/dashboard-celular.png)
+
+## O que é o LavaGestão
+
+O LavaGestão é o sistema de gestão de lava-jato da **CTRL+3**. Ele foi feito para acabar com o caderno, a planilha solta e o "depois eu lanço": agenda e fila de atendimento, ordens de serviço, clientes e veículos, estoque de produtos, contas a receber e a pagar, caixa do dia, comissões da equipe e relatórios — tudo conectado, no celular, no tablet ou no computador.
+
+Por dentro, é um sistema **Python (Django + SQLite)**, com regras de negócio, importação de planilhas, relatórios, automações e assistente escritos em Python e cobertos por testes automatizados. A interface é responsiva (de 320 px a 1440 px), com menus recolhíveis e identidade visual grafite + verde, pensada para leitura rápida mesmo no movimento do pátio.
+
+> **Status atual: em desenvolvimento / homologação.** Esta página é a apresentação pública do produto. O sistema roda em ambiente assistido (local/servidor Python) com dados de demonstração claramente marcados; a versão multiusuário na nuvem, com login por empresa, está no caminho futuro do produto — sem promessa de data. O GitHub Pages hospeda esta landing estática; ele não executa o sistema Django, e não fingimos o contrário.
+
+## Descubra se o sistema serve para você
+
+Na landing há um **questionário rápido — “Descubra se o sistema serve para você”**: algumas perguntas sobre o porte e a rotina do seu lava-jato (quantos carros por dia, tamanho da equipe, como controla estoque e contas hoje) e ele **recomenda o plano** mais adequado — Essencial, Profissional ou Empresarial. Sem cadastro forçado e sem preço escondido atrás de formulário: condições são sob consulta, direto com a CTRL+3.
+
+## Assistente por regras (sem IA)
+
+O LavaGestão tem um **assistente por regras**, na landing e dentro do sistema:
+
+- **Na landing:** responde as dúvidas frequentes sobre módulos, planos e funcionamento.
+- **No sistema:** aceita comandos e perguntas respondidos com os **dados reais** da sua operação — contas vencendo, estoque baixo, faturamento do período e afins.
+
+É lógica determinística, não inteligência artificial generativa: **sem LLM**, sem resposta inventada e sem enviar seus dados para fora. Se ele não souber responder, ele diz que não sabe e aponta o caminho (módulo ou contato).
+
+## Automações sob o seu controle
+
+As tarefas repetitivas viram **automações por regras que você liga ou desliga** uma a uma, cada execução **registrada** para conferência. Exemplos: ordem a prazo gera conta a receber; concluir a ordem baixa o estoque pela ficha técnica; compra de fornecedor gera conta a pagar e entrada no estoque; contas fixas recorrem todo mês; estoque baixo gera alerta.
+
+## Módulos
+
+| Módulo | Para que serve |
+|--------|----------------|
+| **Dashboard** | O resumo do dia: atendimentos, faturamento, contas vencendo e estoque baixo. |
+| **Agenda / Fila** | Agendamentos por horário e box, com a fila de atendimento do dia. |
+| **Ordens de serviço** | Da abertura à conclusão: serviços, responsável, desconto e forma de pagamento. |
+| **Clientes** | Cadastro completo, com telefone para contato rápido. |
+| **Veículos** | Placa, modelo, marca, cor e tipo, ligados ao dono. |
+| **Serviços e pacotes** | Seu catálogo com preço, duração e os produtos que cada serviço consome. |
+| **Estoque de produtos** | Saldo, entradas e saídas, alerta de mínimo e custo de produto por lavagem. |
+| **Fornecedores e compras** | Compra registrada vira entrada no estoque e conta a pagar, automaticamente. |
+| **Contas a receber** | Parcelas, baixa parcial, inadimplência e lembrete pelo WhatsApp. |
+| **Contas a pagar** | Aluguel, água, luz, internet, produtos, funcionários e DAS, com recorrência mensal. |
+| **Caixa / fluxo** | Pix, cartão e dinheiro, com fechamento do dia. |
+| **Funcionários e comissões** | Equipe e percentual de comissão de cada um. |
+| **Relatórios** | Por período, serviço e funcionário, DRE simples e exportação em CSV. |
+| **Configurações** | Empresa, horários, boxes, automações e backup completo dos dados. |
+| **Ajuda / FAQ interno** | Orientações de uso dentro do próprio sistema. |
+
+## Como funciona
+
+1. **Agende ou receba o carro** — pela agenda/fila, informando cliente, veículo, serviço e box.
+2. **Abra a ordem de serviço** — escolha os serviços e o responsável; o valor é montado a partir do catálogo.
+3. **Conclua a lavagem** — o sistema baixa do estoque os produtos da ficha técnica de cada serviço (shampoo, cera, pretinho etc. nas quantidades cadastradas).
+4. **Receba** — à vista no caixa (Pix, cartão ou dinheiro) ou a prazo: ordem a prazo gera conta a receber automaticamente, com parcelas e lembrete por WhatsApp.
+5. **Acompanhe** — dashboard e relatórios mostram faturamento, despesas, comissões e o que está vencendo, sem depender de planilha.
+
+E para começar sem digitar tudo de novo: o LavaGestão **importa CSV** (clientes, veículos, serviços, produtos, contas e mais) e **exporta** backup completo em JSON e relatórios em CSV. Seus dados não ficam presos.
+
+## Planos
+
+Condições e valores **sob consulta** — faça o questionário na landing ou fale com a CTRL+3 para o plano certo para o tamanho da sua operação:
+
+| Plano | Indicado para |
+|-------|---------------|
+| **Essencial** | Lava-jato que está saindo do caderno e quer organizar agenda, ordens e caixa. |
+| **Profissional** | Operação com equipe, estoque controlado e financeiro completo (receber/pagar). |
+| **Empresarial** | Quem precisa de relatórios avançados, comissões e acompanhamento gerencial próximo. |
+
+> Sem preço de vitrine: o valor depende do porte e do acompanhamento contratado. Chame no WhatsApp (21) 2941-0844 ou escreva para contato@ctrl3.com.br.
+
+## Perguntas frequentes
+
+**1. Como conheço o sistema?**
+Pela landing pública e falando com a CTRL+3: apresentamos o sistema em homologação assistida, com dados de demonstração marcados, e o questionário da página já recomenda o plano para o seu porte.
+
+**2. Os dados de demonstração são reais?**
+Não. São dados de exemplo, claramente marcados como demonstração, para conhecer os módulos. Dá para restaurar a demonstração ou limpar tudo nas Configurações.
+
+**3. Onde ficam os meus dados?**
+Nesta versão, em banco SQLite no computador/servidor onde o sistema roda, com exportação de backup (JSON) e por módulo (CSV). A versão na nuvem, multiusuário e com login por empresa, é o caminho futuro do produto.
+
+**4. Consigo importar minha planilha atual?**
+Sim. Cada módulo aceita importação CSV com cabeçalho (clientes, veículos, serviços, produtos, fornecedores, funcionários, agenda, ordens, receber, pagar, caixa e compras), com validação e erro apontado por linha.
+
+**5. Como o estoque é baixado?**
+Cada serviço tem uma ficha técnica com os produtos e quantidades que consome. Ao concluir a ordem de serviço, o sistema baixa esses produtos do estoque e você enxerga o custo de produto por lavagem. Saldo baixo gera alerta.
+
+**6. E cliente que paga depois?**
+Ordem a prazo gera conta a receber automaticamente, com parcelas, baixa parcial quando ele paga um pedaço e controle de inadimplência. O lembrete de cobrança abre direto no WhatsApp do cliente.
+
+**7. O assistente é inteligência artificial?**
+Não. É um assistente **por regras**, sem LLM: respostas determinísticas a partir das suas perguntas e, dentro do sistema, dos seus dados reais. Ele não inventa resposta nem envia dados para fora.
+
+**8. As automações posso desligar?**
+Sim. Cada automação é ligável/desligável individualmente nas Configurações, e cada execução fica registrada para você conferir o que o sistema fez sozinho.
+
+**9. Quanto custa?**
+Os planos Essencial, Profissional e Empresarial são sob consulta, conforme o porte da operação. Faça o questionário na landing ou fale com a CTRL+3 pelo WhatsApp (21) 2941-0844 ou contato@ctrl3.com.br.
+
+**10. Já emite nota fiscal?**
+Ainda não. NF-e/NFS-e e integração de pagamentos estão no roadmap, depois da homologação da base do sistema. Preferimos entregar cada etapa testada a prometer o que ainda não funciona.
+
+## Sobre este repositório
+
+Este é o repositório **público de apresentação** do LavaGestão: a landing page, o questionário de recomendação de plano e o assistente por regras da página. O **código-fonte completo** do sistema (Django/Python) fica no repositório privado da CTRL+3. Nada aqui expõe dados de clientes, preços internos ou segredos.
+
+O estado da entrega, item a item, está em [`CHECKLIST.md`](CHECKLIST.md).
+
+## Contato
+
+**CTRL+3** — tecnologia para o seu negócio
+
+- E-mail: contato@ctrl3.com.br
+- WhatsApp: (21) 2941-0844
+- Landing: https://allancorreaz.github.io/lavagestao-public/
+- Sistema (demonstração): https://lavagestao.vercel.app/
+
+---
+
+© 2026 Allan de Melo Correa · CNPJ 64.255.574/0001-93 / Itaguaí/RJ · dev@contatoallancorrea.com.br
+Privacidade · Cookies · Preferências de cookies · Termos de uso · Projetos
