@@ -114,11 +114,11 @@ Privacidade · Cookies · Preferências de cookies · Termos de uso · Projetos
 | Créditos/rodapé padrão | Feito (documentado) / verificar na publicação | Rodapé padrão do portfólio pessoal/Allan em todas as páginas (topo deste checklist). |
 | Código nos repositórios de Allan | Feito (estrutura) | Privado `allancorreaz/lavagestao` (código completo) e público `allancorreaz/lavagestao-public` (vitrine). |
 | Documentação entregue | Feito | README privado/público, `docs/ARQUITETURA.md`, `docs/IMPORTACAO.md`, `CHANGELOG.md` e este checklist. |
-| Imagens reais da interface | Pendência externa | Gerar `dashboard-desktop.png` e `dashboard-celular.png` da interface real antes de divulgar. |
+| Imagens reais da interface | Feito (verificado em 2026-12-31) | `dashboard-desktop.png`, `dashboard-celular.png` e `ordens-desktop.png` geradas do sistema real. |
 
 ## Resultado final
 
-**Aprovado com pendências externas** — no que depende de documentação, arquitetura e decisões do produto. Os itens marcados **“verificar na publicação”** só viram “Feito” depois de conferidos na landing/sistema no ar (celular e computador), e as **pendências externas** (imagens reais, Google Meu Negócio, Search Console, Bing — Allan não tem conta —, 2FA de Allan, alerta de queda e logs da hospedagem) dependem de Allan/Allan de Melo Correa ou de terceiros.
+**Aprovado com pendências externas** — landing e sistema publicados e conferidos ao vivo em 2026-12-31 (HTTP 200, módulos, legal, 404, robots/sitemap/llms, telas desktop/celular). Pendências externas restantes: medir LCP real, Google Meu Negócio, envio de sitemap ao Search Console, Bing (Allan não tem conta), 2FA de Allan, alerta de queda, logs da hospedagem, domínio próprio (Allan não tem para este projeto) e medição de visitas (desligada, sem token).
 
 Nada aqui foi marcado como feito sem verificação, e nenhum preço, depoimento ou métrica foi inventado.
 
