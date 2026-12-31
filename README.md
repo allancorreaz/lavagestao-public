@@ -24,6 +24,14 @@
 
 ![Assistente por regras do LavaGestão executando um comando no celular, com botão Parar visível](assets/imagens/assistente-celular.webp)
 
+![Clientes sumidos do LavaGestão no celular, com WhatsApp de mensagem pronta](assets/imagens/sumidos-celular.webp)
+
+![Sugestão de compra por necessidade do LavaGestão no celular](assets/imagens/compras-celular.webp)
+
+![Planos de assinatura do lava-jato no celular, exemplo de demonstração criado pelo dono](assets/imagens/planos-celular.webp)
+
+![Perfis de acesso do LavaGestão no celular, perfil local de demonstração](assets/imagens/perfis-celular.webp)
+
 > As capturas acima são do sistema real em homologação, com dados de demonstração. A galeria completa, com legendas, está na [página inicial](https://allancorreaz.github.io/lavagestao-public/#telas).
 
 ## O que é o LavaGestão
@@ -47,9 +55,18 @@ O LavaGestão tem um **assistente por regras**, na landing e dentro do sistema:
 
 É lógica determinística, não inteligência artificial generativa: **sem LLM**, sem resposta inventada e sem enviar seus dados para fora. Se ele não souber responder, ele diz que não sabe e aponta o caminho (módulo ou contato).
 
-## Recursos novos em homologação
+## Recursos novos em homologação (v1.2)
 
 Junto com a base do sistema, estão sendo homologados:
+
+- **Venda a prazo sem duplicar** — gera Contas a receber parcelado e vinculado à ordem.
+- **Desconto padrão por cliente** — com limite de desconto por perfil de acesso e relatório de descontos.
+- **Cotações e pedidos de compra** — marca, fornecedor e histórico de preço; recebimento parcial/total com entrada no estoque e uma conta a pagar. O **assistente de compra por necessidade** sugere o que e quanto comprar.
+- **Clientes sumidos e aniversariantes** — quem não volta aparece na lista, com WhatsApp já com a mensagem pronta.
+- **Perfis de acesso** — dono, gerente, recepção e lavador, com permissões conferidas no servidor. Nesta versão é **perfil local de demonstração**, ainda sem login multiusuário na nuvem.
+- **Planos de assinatura do seu lava-jato** — criados por você, dono: nome, preço e lavagens definidos por você (não é preço do LavaGestão). Mensalidade automática em Contas a receber sem duplicar, saldo de lavagens, inadimplência podendo bloquear o saldo, assinantes e receita recorrente (MRR).
+- **Agendamento opcional** — liga/desliga; pedido de horário pelo link público só se você liberar.
+- **Assistente com comandos novos**, tutoriais e sugestões rápidas (chips) conforme a tela. Rodapé sempre no fim da página.
 
 - **Fila para TV** — botão **Transmitir para TV** abre a fila em tela cheia para a televisão da recepção ou do pátio, com botão de voltar sempre visível.
 - **Link do cliente com QR code** — cada lavagem tem um link público para o cliente acompanhar a posição na fila e o andamento pelo celular.
@@ -69,27 +86,29 @@ As tarefas repetitivas viram **automações por regras que você liga ou desliga
 | Módulo | Para que serve |
 |--------|----------------|
 | **Dashboard** | O resumo do dia: atendimentos, faturamento, contas vencendo e estoque baixo. |
-| **Agenda / Fila** | Agendamentos por horário e box, com a fila de atendimento do dia. |
+| **Agenda / Fila** | Fila de atendimento do dia por box; agendamento de horários opcional (liga/desliga), com pedido pelo link público só se o dono liberar. |
 | **Ordens de serviço** | Da abertura à conclusão: serviços, responsável, desconto e forma de pagamento. |
-| **Clientes** | Cadastro completo, com telefone para contato rápido. |
+| **Clientes** | Cadastro completo, desconto padrão, assinatura e tela de clientes sumidos/aniversariantes. |
 | **Veículos** | Placa, modelo, marca, cor e tipo, ligados ao dono. |
 | **Serviços e pacotes** | Seu catálogo com preço, duração e os produtos que cada serviço consome. |
 | **Estoque de produtos** | Saldo, entradas e saídas, alerta de mínimo e custo de produto por lavagem. |
-| **Fornecedores e compras** | Compra registrada vira entrada no estoque e conta a pagar, automaticamente. |
-| **Contas a receber** | Parcelas, baixa parcial, inadimplência e lembrete pelo WhatsApp. |
+| **Fornecedores e compras** | Cotações e pedidos com marca/fornecedor/histórico de preço; recebimento vira entrada no estoque e uma conta a pagar. Sugestão de compra por necessidade. |
+| **Contas a receber** | Parcelas da venda a prazo sem duplicar, mensalidade de assinantes, baixa parcial, inadimplência e lembrete pelo WhatsApp. |
 | **Contas a pagar** | Aluguel, água, luz, internet, produtos, funcionários e DAS, com recorrência mensal. |
 | **Caixa / fluxo** | Pix, cartão e dinheiro, com fechamento do dia. |
 | **Funcionários e comissões** | Equipe e percentual de comissão de cada um. |
-| **Relatórios** | Por período, serviço e funcionário, DRE simples e exportação em CSV. |
+| **Relatórios** | Por período, serviço e funcionário, DRE simples, descontos, assinantes/MRR e exportação em CSV. |
 | **Configurações** | Empresa, horários, boxes, automações e backup completo dos dados. |
 | **Ajuda / FAQ interno** | Orientações de uso dentro do próprio sistema. |
+| **Planos de assinatura do lava-jato** | Planos que você cria e vende aos seus clientes, com mensalidade, saldo de lavagens e MRR. |
+| **Perfis de acesso** | Dono, gerente, recepção e lavador com permissões no servidor (perfil local de demonstração). |
 
 ## Como funciona
 
 1. **Agende ou receba o carro** — pela agenda/fila, informando cliente, veículo, serviço e box.
 2. **Abra a ordem de serviço** — escolha os serviços e o responsável; o valor é montado a partir do catálogo.
 3. **Conclua a lavagem** — o sistema baixa do estoque os produtos da ficha técnica de cada serviço (shampoo, cera, pretinho etc. nas quantidades cadastradas).
-4. **Receba** — à vista no caixa (Pix, cartão ou dinheiro) ou a prazo: ordem a prazo gera conta a receber automaticamente, com parcelas e lembrete por WhatsApp.
+4. **Receba** — à vista no caixa (Pix, cartão ou dinheiro) ou a prazo: ordem a prazo gera Contas a receber parcelado e vinculado, sem duplicar, com lembrete por WhatsApp.
 5. **Acompanhe** — dashboard e relatórios mostram faturamento, despesas, comissões e o que está vencendo, sem depender de planilha.
 
 E para começar sem digitar tudo de novo: o LavaGestão **importa CSV** (clientes, veículos, serviços, produtos, contas e mais) e **exporta** backup completo em JSON e relatórios em CSV. Seus dados não ficam presos.
@@ -104,7 +123,7 @@ Condições e valores **sob consulta** — faça o questionário na landing ou f
 | **Profissional** | Operação com equipe, estoque controlado e financeiro completo (receber/pagar). |
 | **Empresarial** | Quem precisa de relatórios avançados, comissões e acompanhamento gerencial próximo. |
 
-> Sem preço de vitrine: o valor depende do porte e do acompanhamento contratado. Chame no WhatsApp (21) 97486-7618 ou escreva para dev@contatoallancorrea.com.br.
+> Sem preço de vitrine: o valor depende do porte e do acompanhamento contratado. Chame no WhatsApp (21) 97486-7618 ou escreva para dev@contatoallancorrea.com.br. Os recursos novos da v1.2 estão em homologação, com alocação por plano a confirmar. E não confunda: os planos de assinatura que você vende aos clientes do seu lava-jato são criados por você, com nome e preço seus — não são preço do LavaGestão.
 
 ## Perguntas frequentes
 
@@ -138,7 +157,16 @@ Os planos Essencial, Profissional e Empresarial são sob consulta, conforme o po
 **10. Já emite nota fiscal?**
 Ainda não. NF-e/NFS-e e integração de pagamentos estão no caminho futuro do produto, depois da homologação da base do sistema. Preferimos entregar cada etapa testada a prometer o que ainda não funciona.
 
-**11. Posso desistir e pedir reembolso?**
+**11. Os planos de assinatura são do LavaGestão ou do meu lava-jato?**
+Do seu lava-jato: você cria os planos e define nome, preço e lavagens do mês. O sistema lança a mensalidade em Contas a receber sem duplicar, controla o saldo de lavagens, pode bloquear o saldo de quem ficar inadimplente e mostra assinantes e receita recorrente (MRR).
+
+**12. Posso desligar o agendamento?**
+Pode: o agendamento é opcional (liga/desliga) e a rotina pode ficar só na fila de chegada. Ligado, e só se você liberar, o cliente pede horário pelo link público.
+
+**13. Como funcionam cotação, pedido de compra e desconto por cliente?**
+A cotação compara marca e fornecedor pelo histórico de preço e vira pedido; o recebimento parcial/total entra no estoque e gera uma conta a pagar. O desconto padrão por cliente é aplicado na ordem, com limite por perfil e relatório. Clientes sumidos aparecem com WhatsApp pronto, e os perfis dono/gerente/recepção/lavador têm permissões no servidor (perfil local de demonstração nesta versão).
+
+**14. Posso desistir e pedir reembolso?**
 Hoje o LavaGestão está em homologação, com planos sob consulta — nenhum pagamento é solicitado pelo site. Para uma contratação paga futura, já está nos termos de uso: desistência em até **7 dias corridos** em contratação fora do estabelecimento (art. 49 do Código de Defesa do Consumidor), pedindo por dev@contatoallancorrea.com.br ou pelo WhatsApp (21) 97486-7618, com devolução dos valores pagos pelo mesmo meio de pagamento. Antes de encerrar, você exporta seus dados (backup completo e CSV por módulo); depois da exportação, eles são excluídos, restando apenas os registros que a lei obriga a guardar. Depois dos 7 dias, o cancelamento pode ser pedido a qualquer momento, sem multa de fidelidade nesta estrutura prevista, com acesso até o fim do período já pago.
 
 ## Sobre este repositório

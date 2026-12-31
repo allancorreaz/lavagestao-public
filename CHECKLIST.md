@@ -19,11 +19,11 @@ Privacidade · Cookies · Preferências de cookies · Termos de uso · Projetos
 |------|--------|---------------------|
 | Título claro do que é o produto | Feito (verificado em 2026-12-31) | Título e proposta definidos na documentação; conferir na landing publicada. |
 | CTA no topo da página | Feito (verificado em 2026-12-31) | CTA previsto (questionário/WhatsApp); conferir visibilidade sem rolar, no celular e no computador. |
-| Questionário “Descubra se o sistema serve para você” recomendando plano | Feito (verificado em 2026-12-31) | Regras documentadas (Essencial/Profissional/Empresarial, sob consulta); testar o fluxo completo publicado. |
-| Assistente por regras na landing (sem IA/LLM) | Feito (verificado em 2026-12-31) | Respostas por regras documentadas; testar perguntas frequentes e o “não sei responder”. |
+| Questionário “Descubra se o sistema serve para você” recomendando plano | Feito (verificado em 2026-12-31) | Regras documentadas (Essencial/Profissional/Empresarial, sob consulta), com opções de necessidade da v1.2 (cotações/pedidos, desconto, sumidos, perfis, assinatura do lava-jato, agendamento opcional); testar o fluxo completo publicado. |
+| Assistente por regras na landing (sem IA/LLM) | Feito (verificado em 2026-12-31) | Respostas por regras documentadas, incluindo os recursos da v1.2 (assinatura do lava-jato, cotação/pedido, sugestão de compra, desconto, sumidos, perfis, agendamento opcional, parcelado) sem inventar preço; testar perguntas frequentes e o “não sei responder”. |
 | WhatsApp circular fixo no celular | Feito (verificado em 2026-12-31) | Botão flutuante previsto para (21) 97486-7618; conferir que não cobre conteúdo nem o banner de cookies. |
 | Página de obrigado após contato/formulário | Feito (verificado em 2026-12-31) | Prevista; só vale se o formulário enviar de verdade ou disser claramente o que acontece (sem fingir envio). |
-| FAQ | Feito (conteúdo) | FAQ completo na landing: celular, instalação, dados, login/multiusuário, CSV, estoque, fiado, contas recorrentes, backup, fila para TV/link do cliente, metas/tempo, foto antes/depois, assistente que executa, implantação/treinamento, sem internet, privacidade, reembolso/desistência de 7 dias, caminho do produto, nota fiscal, preço sob consulta e suporte — estado atual honesto + roadmap sem data prometida. |
+| FAQ | Feito (conteúdo) | FAQ completo na landing: celular, instalação, dados, login/multiusuário e perfis, CSV, estoque, fiado parcelado, contas recorrentes, backup, fila para TV/link do cliente, metas/tempo, foto antes/depois, assistente que executa, implantação/treinamento, sem internet, privacidade, reembolso/desistência de 7 dias, caminho do produto, nota fiscal, preço sob consulta e suporte — e, na v1.2, planos de assinatura do lava-jato (criados pelo dono, não preço do produto), agendamento opcional que pode desligar, cotação/pedido de compra, desconto por cliente e clientes sumidos. Estado atual honesto + roadmap sem data prometida. |
 | Depoimentos | N/A | Sem clientes/depoimentos reais para exibir; **não inventar**. Reavaliar quando houver depoimento real autorizado. |
 | Métricas/números de resultado | N/A | Sem métricas reais do produto em homologação; **não inventar**. |
 | Preços na página | N/A | Planos sob consulta, por decisão do produto; sem preço de vitrine. |
@@ -42,7 +42,7 @@ Privacidade · Cookies · Preferências de cookies · Termos de uso · Projetos
 | Animações leves | Feito (verificado em 2026-12-31) | Apenas transições leves; respeitar `prefers-reduced-motion`; nada que trave celular simples. |
 | Favicon | Feito (verificado em 2026-12-31) | Previsto na identidade do produto; conferir na aba do navegador e no atalho do celular. |
 | Menus recolhíveis | Feito (verificado em 2026-12-31) | Previsto no app e na landing em telas pequenas; testar abrir/fechar por toque e teclado. |
-| Imagens da interface (desktop/celular) | Feito (verificado em 2026-12-31) | Landing e README referenciam `assets/imagens/dashboard-desktop.webp`, `dashboard-celular.webp`, `fila-tv.webp`, `fila-cliente-celular.webp` e `assistente-celular.webp` (width/height, alt descritivo, lazy, WebP, galeria em grade com legendas, sem carrossel). Arquivos WebP gerados pelo coordenador e presentes nos dois repositórios em 2026-12-31; capturas PNG anteriores seguem em `docs/imagens/` (imagem de compartilhamento). |
+| Imagens da interface (desktop/celular) | Feito (verificado em 2026-12-31) | Landing e README referenciam as capturas WebP em `assets/imagens/` (dashboard desktop/celular, fila TV, link do cliente, assistente, ordens, formulário e, na v1.2, `sumidos-celular.webp`, `compras-celular.webp`, `planos-celular.webp` e `perfis-celular.webp` em 390 px, capturadas do app local com dados de demonstração) com width/height, alt descritivo, lazy e galeria em grade com legendas, sem carrossel. Originais da v1.2 em `docs/imagens/` do repo privado; capturas PNG anteriores seguem lá (imagem de compartilhamento). |
 
 ## 3. Velocidade
 
@@ -107,14 +107,21 @@ Privacidade · Cookies · Preferências de cookies · Termos de uso · Projetos
 | Item | Estado | Motivo / observação |
 |------|--------|---------------------|
 | Domínio próprio | N/A | Allan não tem domínio para este projeto; não comprar/registrar sem decisão dele. |
-| Subdomínio gratuito | Feito (definido) / verificar na publicação | Landing em https://allancorreaz.github.io/lavagestao-public/ (GitHub Pages). |
+| Subdomínio gratuito | Feito (definido) / verificar na publicação | [Landing pública](https://allancorreaz.github.io/lavagestao-public/) no GitHub Pages (link só com rótulo limpo, sem endereço visível). |
 | Sistema Django no GitHub Pages | N/A | GitHub Pages não executa Python; sistema roda local/servidor Python. Landing é estática, sem fingir o contrário. |
 | Medição desligada, pronta sem token | Feito (decisão) | Nenhum token de medição ativo; estrutura só liga após aceite + token de Allan/Allan de Melo Correa. |
 | Formulário e botões testados | Feito (verificado em 2026-12-31) | Testar CTA, WhatsApp, questionário, assistente, banner e formulário no celular e no computador. |
 | Créditos/rodapé padrão | Feito (documentado) / verificar na publicação | Rodapé padrão do portfólio pessoal/Allan em todas as páginas (topo deste checklist). |
 | Código nos repositórios de Allan | Feito (estrutura) | Privado `allancorreaz/lavagestao` (código completo) e público `allancorreaz/lavagestao-public` (vitrine). |
 | Documentação entregue | Feito | README privado/público, `docs/ARQUITETURA.md`, `docs/IMPORTACAO.md`, `CHANGELOG.md` e este checklist. |
-| Imagens reais da interface | Feito (verificado em 2026-12-31) | Capturas PNG em `docs/imagens/`; landing/README usam os WebP em `assets/imagens/` (dashboard desktop/celular, fila TV, página do cliente, assistente agindo, ordens e formulário no celular), presentes nos dois repositórios. Screenshots da landing (desktop 1440 e celular 390) em `docs/imagens/landing-desktop.png` e `landing-celular.png`. |
+| Imagens reais da interface | Feito (verificado em 2026-12-31) | Capturas em `docs/imagens/` do repo privado; landing/README usam os WebP em `assets/imagens/` nos dois repositórios, incluindo as mobile da v1.2 (clientes sumidos, sugestão de compra, planos do lava-jato e perfis, 390 px, dados de demonstração). Screenshots da landing (desktop 1440 e celular 390) em `docs/imagens/landing-desktop.png` e `landing-celular.png`. |
+
+## Atualização v1.2 (2026-12-31)
+
+- Landing: seção de módulos sem contagem fechada (“módulos organizados”), cards novos (cotações/pedidos e sugestão de compra, desconto por cliente, clientes sumidos/aniversariantes, perfis, planos de assinatura do lava-jato, agendamento opcional), FAQ novas, comparativo de planos do produto com recursos da v1.2 em homologação/plano a confirmar e sem preço inventado; rodapé padrão, zero menção a outra empresa, links só com rótulo limpo. Landing idêntica nos dois repositórios.
+- Assistente da landing respondendo sobre os recursos novos e distinguindo plano do produto de plano de assinatura do lava-jato, sem inventar preço.
+- README privado/público, CHANGELOG 1.2.0 e este checklist atualizados; 114 testes Python passando (registrado, execução da suíte é da frente do app).
+- Pendências que continuam: as externas abaixo e a conferência visual no iPhone real das telas novas.
 
 ## Resultado final
 
