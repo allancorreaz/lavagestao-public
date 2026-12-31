@@ -23,7 +23,7 @@ Privacidade · Cookies · Preferências de cookies · Termos de uso · Projetos
 | Assistente por regras na landing (sem IA/LLM) | Feito (verificado em 2026-12-31) | Respostas por regras documentadas; testar perguntas frequentes e o “não sei responder”. |
 | WhatsApp circular fixo no celular | Feito (verificado em 2026-12-31) | Botão flutuante previsto para (21) 97486-7618; conferir que não cobre conteúdo nem o banner de cookies. |
 | Página de obrigado após contato/formulário | Feito (verificado em 2026-12-31) | Prevista; só vale se o formulário enviar de verdade ou disser claramente o que acontece (sem fingir envio). |
-| FAQ | Feito (conteúdo) / verificar na publicação | Perguntas e respostas escritas no README público; conferir publicação e funcionamento no celular. |
+| FAQ | Feito (conteúdo) | FAQ completo na landing: celular, instalação, dados, login/multiusuário, CSV, estoque, fiado, contas recorrentes, backup, fila para TV/link do cliente, metas/tempo, foto antes/depois, assistente que executa, implantação/treinamento, sem internet, privacidade, reembolso/desistência de 7 dias, caminho do produto, nota fiscal, preço sob consulta e suporte — estado atual honesto + roadmap sem data prometida. |
 | Depoimentos | N/A | Sem clientes/depoimentos reais para exibir; **não inventar**. Reavaliar quando houver depoimento real autorizado. |
 | Métricas/números de resultado | N/A | Sem métricas reais do produto em homologação; **não inventar**. |
 | Preços na página | N/A | Planos sob consulta, por decisão do produto; sem preço de vitrine. |
@@ -35,14 +35,14 @@ Privacidade · Cookies · Preferências de cookies · Termos de uso · Projetos
 | Item | Estado | Motivo / observação |
 |------|--------|---------------------|
 | Identidade visual consistente | Feito (definida) / verificar na publicação | Grafite + verde; Space Grotesk, DM Sans, JetBrains Mono. Conferir aplicação real nas páginas. |
-| Responsivo 320–1440 px | Feito (verificado em 2026-12-31) | Meta do projeto; testar 320, 375, 768, 1024 e 1440 px sem rolagem horizontal. |
-| Alvos de toque ≥ 44 px | Feito (verificado em 2026-12-31) | Botões, links do menu, WhatsApp flutuante e banner de cookies. |
+| Responsivo 320–1440 px | Feito (medido em 2026-12-31) | Auditoria com Playwright/Chromium nas 6 páginas (início, privacidade, termos, cookies, obrigado, 404) em 320/360/390/430/768/1024/1440 px: zero overflow horizontal (scrollWidth = largura da viewport em todas), incluindo questionário, assistente, banner de cookies, menu mobile e tabelas (comparativo e tabela legal viram cards no celular, sem rolagem escondida). Emulação de navegador, não aparelho real. |
+| Alvos de toque ≥ 44 px | Feito (medido em 2026-12-31) | Medição automatizada de links/botões/summary/labels nas 6 páginas e 7 larguras: nenhum alvo não-inline abaixo de 44 px de altura, incluindo rodapé (links e e-mail da assinatura), menu, questionário, formulário, assistente e banner. Links inline dentro de parágrafos de texto (FAQ/legal) seguem o padrão de texto corrido. |
 | Contraste de texto | Feito (verificado em 2026-12-31) | Conferir texto sobre grafite/verde e estados de foco; ajustar se reprovar. |
 | Navegação por teclado e foco visível | Feito (verificado em 2026-12-31) | Tab por menu, questionário, assistente, formulário e banner; foco sempre visível. |
 | Animações leves | Feito (verificado em 2026-12-31) | Apenas transições leves; respeitar `prefers-reduced-motion`; nada que trave celular simples. |
 | Favicon | Feito (verificado em 2026-12-31) | Previsto na identidade do produto; conferir na aba do navegador e no atalho do celular. |
 | Menus recolhíveis | Feito (verificado em 2026-12-31) | Previsto no app e na landing em telas pequenas; testar abrir/fechar por toque e teclado. |
-| Imagens da interface (desktop/celular) | Feito (verificado em 2026-12-31) | `docs/imagens/dashboard-desktop.png` e `dashboard-celular.png` geradas do sistema real servido localmente (Chromium headless, dados de demonstração). |
+| Imagens da interface (desktop/celular) | Feito (verificado em 2026-12-31) | Landing e README referenciam `assets/imagens/dashboard-desktop.webp`, `dashboard-celular.webp`, `fila-tv.webp`, `fila-cliente-celular.webp` e `assistente-celular.webp` (width/height, alt descritivo, lazy, WebP, galeria em grade com legendas, sem carrossel). Arquivos WebP gerados pelo coordenador e presentes nos dois repositórios em 2026-12-31; capturas PNG anteriores seguem em `docs/imagens/` (imagem de compartilhamento). |
 
 ## 3. Velocidade
 
@@ -100,7 +100,7 @@ Privacidade · Cookies · Preferências de cookies · Termos de uso · Projetos
 | Logs por 6 meses | Pendência externa | Depende da hospedagem (GitHub Pages não entrega logs ao dono do site); registrar a limitação em vez de prometer. |
 | Licenças de código aberto respeitadas | Feito (regra) | Django e demais dependências mantêm suas licenças; nenhum código de terceiro sem licença conhecida. |
 | CNPJ e identificação no rodapé | Feito (documentado) / verificar na publicação | Rodapé padrão no topo deste checklist, em todas as páginas. |
-| Desistência em 7 dias (venda futura) | N/A por ora | Não há venda online nesta entrega; incluir nos termos quando houver contratação/venda à distância. |
+| Desistência em 7 dias (venda futura) | Feito (documentado) | Sem venda online hoje (homologação, sob consulta). Termos de uso, FAQ da landing, README e `llms.txt` já trazem: desistência em 7 dias corridos (art. 49 do CDC) em contratação fora do estabelecimento, pedido por e-mail/WhatsApp do Allan, devolução pelo mesmo meio de pagamento, exportação dos dados antes da exclusão e cancelamento após os 7 dias sem multa de fidelidade nesta estrutura prevista. |
 
 ## 7. Entrega
 
@@ -114,7 +114,7 @@ Privacidade · Cookies · Preferências de cookies · Termos de uso · Projetos
 | Créditos/rodapé padrão | Feito (documentado) / verificar na publicação | Rodapé padrão do portfólio pessoal/Allan em todas as páginas (topo deste checklist). |
 | Código nos repositórios de Allan | Feito (estrutura) | Privado `allancorreaz/lavagestao` (código completo) e público `allancorreaz/lavagestao-public` (vitrine). |
 | Documentação entregue | Feito | README privado/público, `docs/ARQUITETURA.md`, `docs/IMPORTACAO.md`, `CHANGELOG.md` e este checklist. |
-| Imagens reais da interface | Feito (verificado em 2026-12-31) | `dashboard-desktop.png`, `dashboard-celular.png` e `ordens-desktop.png` geradas do sistema real. |
+| Imagens reais da interface | Feito (verificado em 2026-12-31) | Capturas PNG em `docs/imagens/`; landing/README usam os WebP em `assets/imagens/` (dashboard desktop/celular, fila TV, página do cliente, assistente agindo, ordens e formulário no celular), presentes nos dois repositórios. Screenshots da landing (desktop 1440 e celular 390) em `docs/imagens/landing-desktop.png` e `landing-celular.png`. |
 
 ## Resultado final
 

@@ -11,12 +11,20 @@
 ╚══════════════════════════════════════════════════════════════╝
 ```
 
-- **Conheça o LavaGestão:** https://allancorreaz.github.io/lavagestao-public/
-- **Teste o sistema (demonstração):** https://lavagestao.vercel.app/
+- **Conheça o LavaGestão:** [ver a apresentação](https://allancorreaz.github.io/lavagestao-public/)
+- **Teste o sistema (demonstração):** [abrir o sistema](https://lavagestao.vercel.app/)
 
-![Dashboard do LavaGestão no computador](docs/imagens/dashboard-desktop.png)
+![Dashboard do LavaGestão no computador](assets/imagens/dashboard-desktop.webp)
 
-![Dashboard do LavaGestão no celular](docs/imagens/dashboard-celular.png)
+![Dashboard do LavaGestão no celular](assets/imagens/dashboard-celular.webp)
+
+![Fila de lavagens do LavaGestão em tela cheia para TV](assets/imagens/fila-tv.webp)
+
+![Página pública do cliente acompanhando a fila pelo celular via QR code](assets/imagens/fila-cliente-celular.webp)
+
+![Assistente por regras do LavaGestão executando um comando no celular, com botão Parar visível](assets/imagens/assistente-celular.webp)
+
+> As capturas acima são do sistema real em homologação, com dados de demonstração. A galeria completa, com legendas, está na [página inicial](https://allancorreaz.github.io/lavagestao-public/#telas).
 
 ## O que é o LavaGestão
 
@@ -35,9 +43,22 @@ Na landing há um **questionário rápido — “Descubra se o sistema serve par
 O LavaGestão tem um **assistente por regras**, na landing e dentro do sistema:
 
 - **Na landing:** responde as dúvidas frequentes sobre módulos, planos e funcionamento.
-- **No sistema:** aceita comandos e perguntas respondidos com os **dados reais** da sua operação — contas vencendo, estoque baixo, faturamento do período e afins.
+- **No sistema:** aceita comandos e perguntas respondidos com os **dados reais** da sua operação — contas vencendo, estoque baixo, faturamento do período e afins — e executa comandos mostrando na tela o que está fazendo (destaque pulsante, narração e botão **PARAR**), recurso em homologação.
 
 É lógica determinística, não inteligência artificial generativa: **sem LLM**, sem resposta inventada e sem enviar seus dados para fora. Se ele não souber responder, ele diz que não sabe e aponta o caminho (módulo ou contato).
+
+## Recursos novos em homologação
+
+Junto com a base do sistema, estão sendo homologados:
+
+- **Fila para TV** — botão **Transmitir para TV** abre a fila em tela cheia para a televisão da recepção ou do pátio, com botão de voltar sempre visível.
+- **Link do cliente com QR code** — cada lavagem tem um link público para o cliente acompanhar a posição na fila e o andamento pelo celular.
+- **Metas semanal e mensal** — meta definida por você, com progresso acompanhado no painel.
+- **Tempo por lavagem** — tempo previsto com contagem regressiva na fila e alerta visual de atraso.
+- **Foto antes/depois (opcional)** — registro do veículo na entrada e na entrega, ligado à ordem de serviço.
+- **Assistente que informa e executa** — dentro do sistema, o assistente por regras responde com os dados da operação e executa comandos mostrando na tela o que está fazendo: destaque pulsante, narração do passo e botão **PARAR** sempre visível.
+
+Em qual plano cada recurso entra será confirmado pelo Allan antes de qualquer contratação — nada aqui é promessa de plano.
 
 ## Automações sob o seu controle
 
@@ -115,13 +136,16 @@ Sim. Cada automação é ligável/desligável individualmente nas Configuraçõe
 Os planos Essencial, Profissional e Empresarial são sob consulta, conforme o porte da operação. Faça o questionário na landing ou fale com o Allan pelo WhatsApp (21) 97486-7618 ou dev@contatoallancorrea.com.br.
 
 **10. Já emite nota fiscal?**
-Ainda não. NF-e/NFS-e e integração de pagamentos estão no roadmap, depois da homologação da base do sistema. Preferimos entregar cada etapa testada a prometer o que ainda não funciona.
+Ainda não. NF-e/NFS-e e integração de pagamentos estão no caminho futuro do produto, depois da homologação da base do sistema. Preferimos entregar cada etapa testada a prometer o que ainda não funciona.
+
+**11. Posso desistir e pedir reembolso?**
+Hoje o LavaGestão está em homologação, com planos sob consulta — nenhum pagamento é solicitado pelo site. Para uma contratação paga futura, já está nos termos de uso: desistência em até **7 dias corridos** em contratação fora do estabelecimento (art. 49 do Código de Defesa do Consumidor), pedindo por dev@contatoallancorrea.com.br ou pelo WhatsApp (21) 97486-7618, com devolução dos valores pagos pelo mesmo meio de pagamento. Antes de encerrar, você exporta seus dados (backup completo e CSV por módulo); depois da exportação, eles são excluídos, restando apenas os registros que a lei obriga a guardar. Depois dos 7 dias, o cancelamento pode ser pedido a qualquer momento, sem multa de fidelidade nesta estrutura prevista, com acesso até o fim do período já pago.
 
 ## Sobre este repositório
 
 Este é o repositório **público de apresentação** do LavaGestão: a landing page, o questionário de recomendação de plano e o assistente por regras da página. O **código-fonte completo** do sistema (Django/Python) fica no repositório privado do Allan. Nada aqui expõe dados de clientes, preços internos ou segredos.
 
-O estado da entrega, item a item, está em [`CHECKLIST.md`](CHECKLIST.md).
+O estado da entrega, item a item, está em [checklist de entrega](CHECKLIST.md).
 
 ## Contato
 
@@ -129,8 +153,8 @@ O estado da entrega, item a item, está em [`CHECKLIST.md`](CHECKLIST.md).
 
 - E-mail: dev@contatoallancorrea.com.br
 - WhatsApp: (21) 97486-7618
-- Landing: https://allancorreaz.github.io/lavagestao-public/
-- Sistema (demonstração): https://lavagestao.vercel.app/
+- Apresentação: [ver a página do LavaGestão](https://allancorreaz.github.io/lavagestao-public/)
+- Sistema (demonstração): [abrir o sistema](https://lavagestao.vercel.app/)
 
 ---
 
